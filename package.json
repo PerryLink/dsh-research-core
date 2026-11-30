@@ -80,6 +80,7 @@
     "vitest": "^3.2.0"
   },
   "scripts": {
+    "check": "pnpm run typecheck && pnpm test",
     "build": "tsc -p tsconfig.json",
     "clean": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",

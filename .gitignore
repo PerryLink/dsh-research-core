@@ -6,3 +6,4 @@ coverage/
 *.log
 .research-rep/
 .rep-test-*/
+.tmp/
