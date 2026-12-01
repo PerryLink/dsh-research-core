@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-hero-en-dark.webp">
-  <img src="docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: REP v1 के सीलबंद fixture पर dsh-rep-verify की रिपोर्ट — रिकॉर्ड rec-fixture-sealed, manifest सील फिर से गणना में OK, 1 snapshot फिर से हैश हुआ 0 छेड़छाड़, 1/1 उद्धरण शब्दशः पुनःस्थापित, 0 समस्याएँ और RESULT verified; नीचे REP v1 की नौ एंटिटी और ctx.researchEvidence के सोलह मेथड, और एक पट्टी जो कहती है not_found skipped है, कभी वर्डिक्ट नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: REP v1 के सीलबंद fixture पर dsh-rep-verify की रिपोर्ट — रिकॉर्ड rec-fixture-sealed, manifest सील फिर से गणना में OK, 1 snapshot फिर से हैश हुआ 0 छेड़छाड़, 1/1 उद्धरण शब्दशः पुनःस्थापित, 0 समस्याएँ और RESULT verified; नीचे REP v1 की नौ एंटिटी और ctx.researchEvidence के सोलह मेथड, और एक पट्टी जो कहती है not_found skipped है, कभी वर्डिक्ट नहीं">
 </picture>
 
 # @perrylink/dsh-research-core
@@ -38,8 +38,8 @@ plugin output ──► REP record (.rep.json) ──► dsh-rep-verify ──�
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core संरचना: बाइट्स SHA-256 एड्रेस्ड snapshot बनते हैं, एविडेंस स्रोत, snapshot और एंकर बाँधता है, एक दावा जाँचों और वर्डिक्ट में मूल्यांकित होता है, और सीलबंद manifest को फिर स्वतंत्र dsh-rep-verify CLI जाँचती है; आरेख के लेबल असली एंटिटी, मेथड और CLI नाम हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core संरचना: बाइट्स SHA-256 एड्रेस्ड snapshot बनते हैं, एविडेंस स्रोत, snapshot और एंकर बाँधता है, एक दावा जाँचों और वर्डिक्ट में मूल्यांकित होता है, और सीलबंद manifest को फिर स्वतंत्र dsh-rep-verify CLI जाँचती है; आरेख के लेबल असली एंटिटी, मेथड और CLI नाम हैं">
 </picture>
 
 *संरचना: कैप्चर → बाइंड → निर्णय; सीलबंद manifest और स्वतंत्र `dsh-rep-verify` रिपोर्ट दो आउटपुट हैं, और दोनों का हर हैश बाइट्स से दोबारा गणना योग्य है। आरेख के अंदर के टोकन लेबल असली एंटिटी, मेथड और CLI नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम करता है।*
@@ -242,7 +242,7 @@ RESULT     verified
 
 ## मूल्यांकन
 
-![dsh-research-core: dsh-rep-verify का असली रन — सील फिर से गणना में OK, 1 snapshot फिर से हैश, 1/1 उद्धरण पुनःस्थापित, RESULT verified; फिर सील के बाद संपादित एक रिकॉर्ड seal MISMATCH और RESULT FAILED बताता है](docs/assets/dsh-research-core-demo.gif)
+![dsh-research-core: dsh-rep-verify का असली रन — सील फिर से गणना में OK, 1 snapshot फिर से हैश, 1/1 उद्धरण पुनःस्थापित, RESULT verified; फिर सील के बाद संपादित एक रिकॉर्ड seal MISMATCH और RESULT FAILED बताता है](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `dsh-rep-verify` का असली आउटपुट — पहले `test/fixtures/valid-sealed.rep.json` अपने ही snapshot से बनी `objects/` डायरेक्टरी के विरुद्ध सत्यापित (सील फिर से गणना, बाइट्स फिर से हैश, उद्धृत एंकर पुनःस्थापित); फिर `test/fixtures/invalid-manifest-seal.rep.json`, यानी वही रिकॉर्ड जिसका शीर्षक सील के बाद बदला गया, जिसे वेरिफ़ायर अस्वीकार करता है। एग्ज़िट कोड: 0 सत्यापित, 1 विफल, 2 उपयोग/IO।*
 

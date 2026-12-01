@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-hero-en-dark.webp">
-  <img src="docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: the dsh-rep-verify report for the sealed REP v1 fixture — record rec-fixture-sealed, the manifest seal recomputed OK, 1 snapshot re-hashed 0 tampered, 1/1 quotes re-located verbatim, 0 issues and RESULT verified; below REP v1's nine entities and the sixteen ctx.researchEvidence methods, and a strip saying not_found is skipped, never a verdict">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: the dsh-rep-verify report for the sealed REP v1 fixture — record rec-fixture-sealed, the manifest seal recomputed OK, 1 snapshot re-hashed 0 tampered, 1/1 quotes re-located verbatim, 0 issues and RESULT verified; below REP v1's nine entities and the sixteen ctx.researchEvidence methods, and a strip saying not_found is skipped, never a verdict">
 </picture>
 
 # @perrylink/dsh-research-core
@@ -38,8 +38,8 @@ plugin output ──► REP record (.rep.json) ──► dsh-rep-verify ──�
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core structure: bytes become a SHA-256 addressed snapshot, evidence binds sources, snapshots and anchors, a claim is evaluated into checks and a verdict, and a sealed manifest is then re-checked by the independent dsh-rep-verify CLI; the labels inside the diagram are the real entity, method and CLI names">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core structure: bytes become a SHA-256 addressed snapshot, evidence binds sources, snapshots and anchors, a claim is evaluated into checks and a verdict, and a sealed manifest is then re-checked by the independent dsh-rep-verify CLI; the labels inside the diagram are the real entity, method and CLI names">
 </picture>
 
 *Structure: capture → bind → decide; a sealed manifest and the independent `dsh-rep-verify` report are the two outputs, and every hash in both is recomputable from bytes. The token labels inside the diagram are the real entity, method and CLI names, so the same picture serves all five languages.*
@@ -242,7 +242,7 @@ Every journal is append-only. A corrupt journal line fails loud with file and li
 
 ## Evaluation
 
-![dsh-research-core: a real dsh-rep-verify run — seal recomputed OK, 1 snapshot re-hashed, 1/1 quotes re-located, RESULT verified; then a record edited after sealing reports seal MISMATCH and RESULT FAILED](docs/assets/dsh-research-core-demo.gif)
+![dsh-research-core: a real dsh-rep-verify run — seal recomputed OK, 1 snapshot re-hashed, 1/1 quotes re-located, RESULT verified; then a record edited after sealing reports seal MISMATCH and RESULT FAILED](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
 
 *Animated: the real `dsh-rep-verify` output on 2026-11-21 — first `test/fixtures/valid-sealed.rep.json` verified against an `objects/` directory built from its own snapshot (the seal is recomputed, the bytes re-hashed, the quoted anchor re-located); then `test/fixtures/invalid-manifest-seal.rep.json`, the same record with its title edited after sealing, which the verifier refuses. Exit codes: 0 verified, 1 failed, 2 usage/IO.*
 

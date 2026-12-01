@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-hero-en-dark.webp">
-  <img src="docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: el informe de dsh-rep-verify para el fixture sellado de REP v1 — registro rec-fixture-sealed, el sello del manifest recompuesto OK, 1 snapshot rehasheado 0 alterado, 1/1 citas reubicadas literalmente, 0 incidencias y RESULT verified; debajo las nueve entidades de REP v1 y los dieciséis métodos de ctx.researchEvidence, y una franja que dice que not_found es skipped, nunca un veredicto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: el informe de dsh-rep-verify para el fixture sellado de REP v1 — registro rec-fixture-sealed, el sello del manifest recompuesto OK, 1 snapshot rehasheado 0 alterado, 1/1 citas reubicadas literalmente, 0 incidencias y RESULT verified; debajo las nueve entidades de REP v1 y los dieciséis métodos de ctx.researchEvidence, y una franja que dice que not_found es skipped, nunca un veredicto">
 </picture>
 
 # @perrylink/dsh-research-core
@@ -38,8 +38,8 @@ plugin output ──► REP record (.rep.json) ──► dsh-rep-verify ──�
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core estructura: los bytes se convierten en un snapshot direccionado por SHA-256, la evidencia enlaza fuentes, snapshots y anclas, una afirmación se evalúa en comprobaciones y un veredicto, y un manifest sellado se vuelve a comprobar con la CLI independiente dsh-rep-verify; las etiquetas del diagrama son los nombres reales de entidades, métodos y de la CLI">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core estructura: los bytes se convierten en un snapshot direccionado por SHA-256, la evidencia enlaza fuentes, snapshots y anclas, una afirmación se evalúa en comprobaciones y un veredicto, y un manifest sellado se vuelve a comprobar con la CLI independiente dsh-rep-verify; las etiquetas del diagrama son los nombres reales de entidades, métodos y de la CLI">
 </picture>
 
 *Estructura: capturar → enlazar → decidir; un manifest sellado y el informe independiente de `dsh-rep-verify` son las dos salidas, y cada hash de ambas se puede recalcular a partir de los bytes. Las etiquetas de token dentro del diagrama son los nombres reales de entidades, métodos y CLI, así que la misma imagen sirve para los cinco idiomas.*
@@ -242,7 +242,7 @@ Cada diario es de solo adición. Una línea corrupta falla de forma ruidosa con 
 
 ## Evaluación
 
-![dsh-research-core: una ejecución real de dsh-rep-verify — sello recompuesto OK, 1 snapshot rehasheado, 1/1 citas reubicadas, RESULT verified; después un registro editado tras el sellado informa seal MISMATCH y RESULT FAILED](docs/assets/dsh-research-core-demo.gif)
+![dsh-research-core: una ejecución real de dsh-rep-verify — sello recompuesto OK, 1 snapshot rehasheado, 1/1 citas reubicadas, RESULT verified; después un registro editado tras el sellado informa seal MISMATCH y RESULT FAILED](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
 
 *Animado: la salida real de `dsh-rep-verify` el 2026-11-21 — primero `test/fixtures/valid-sealed.rep.json` verificado contra un directorio `objects/` construido a partir de su propio snapshot (el sello se recompone, los bytes se rehashean y el ancla citada se reubica); después `test/fixtures/invalid-manifest-seal.rep.json`, el mismo registro con su título editado tras el sellado, que el verificador rechaza. Códigos de salida: 0 verificado, 1 fallido, 2 uso/IO.*
 

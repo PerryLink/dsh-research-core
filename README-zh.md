@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-research-core-hero-zh-light.webp" width="100%" alt="dsh-research-core 配图：REP v1 已密封 fixture 的 dsh-rep-verify 报告 —— 记录 rec-fixture-sealed，manifest 密封重算通过、1 个快照重算哈希 0 篡改、1/1 引用原文回定位一致、0 个问题，RESULT verified；下方是 REP v1 的九类实体与 ctx.researchEvidence 的十六个方法，底部写着 not_found 只记 skipped、绝不当结论">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-zh-light.webp" width="100%" alt="dsh-research-core 配图：REP v1 已密封 fixture 的 dsh-rep-verify 报告 —— 记录 rec-fixture-sealed，manifest 密封重算通过、1 个快照重算哈希 0 篡改、1/1 引用原文回定位一致、0 个问题，RESULT verified；下方是 REP v1 的九类实体与 ctx.researchEvidence 的十六个方法，底部写着 not_found 只记 skipped、绝不当结论">
 </picture>
 
 # @perrylink/dsh-research-core
@@ -38,8 +38,8 @@
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-core-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core 结构图：字节变成 SHA-256 内容寻址的快照，Evidence 绑定 source、snapshot 与 anchor，Claim 被求值成检查与 verdict，密封 manifest 再由独立的 dsh-rep-verify CLI 重新校验；图内标签就是真实的实体名、方法名与 CLI 名">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-flow-v5-light.svg" width="100%" alt="dsh-research-core 结构图：字节变成 SHA-256 内容寻址的快照，Evidence 绑定 source、snapshot 与 anchor，Claim 被求值成检查与 verdict，密封 manifest 再由独立的 dsh-rep-verify CLI 重新校验；图内标签就是真实的实体名、方法名与 CLI 名">
 </picture>
 
 *结构：捕获 → 绑定 → 判定；密封 manifest 与独立的 `dsh-rep-verify` 报告是两条输出，两份产物里的每个哈希都能从字节重算出来。图内只有实体名、方法名与 CLI 名，五语共用同一张结构图。*
@@ -224,7 +224,7 @@ RESULT     verified
 
 ## 评测
 
-![dsh-research-core：dsh-rep-verify 的真实运行 —— seal recomputed OK、1 个快照重算通过、1/1 引文回定位、RESULT verified；随后一份密封后被改动的记录报告 seal MISMATCH 与 RESULT FAILED](docs/assets/dsh-research-core-demo.gif)
+![dsh-research-core：dsh-rep-verify 的真实运行 —— seal recomputed OK、1 个快照重算通过、1/1 引文回定位、RESULT verified；随后一份密封后被改动的记录报告 seal MISMATCH 与 RESULT FAILED](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
 
 *动图是 2026-11-21 真实运行的 `dsh-rep-verify` 输出 —— 先用由该记录自身快照生成的 `objects/` 目录校验 `test/fixtures/valid-sealed.rep.json`（重算密封、重算字节哈希、回定位被引用锚点）；再校验 `test/fixtures/invalid-manifest-seal.rep.json`，也就是同一份记录在密封后被改了标题，校验器直接拒绝。退出码：0 通过、1 失败、2 用法/IO 错误。*
 
