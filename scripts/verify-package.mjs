@@ -11,7 +11,7 @@ const fail = message => {
   process.exit(1)
 }
 
-const required = ['lib/index.js', 'lib/index.d.ts', 'lib/bin.js', 'schema/rep-v1.schema.json', 'cordis.patch.yml', 'README.md', 'README-zh.md', 'CHANGELOG.md', 'LICENSE']
+const required = ['lib/index.js', 'lib/index.d.ts', 'lib/bin.js', 'schema/rep-v1.schema.json', 'cordis.patch.yml', 'README.md', 'README.zh.md', 'CHANGELOG.md', 'LICENSE']
 for (const file of required) {
   if (!existsSync(path.join(root, file))) fail(`missing ${file} (run pnpm run build)`)
 }
