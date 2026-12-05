@@ -7,4 +7,9 @@ packages:
 allowBuilds:
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/cordis@4.2.0-alpha.3'
+  - '@deepseek-ai/cosmokit@1.10.0-alpha.3'
+  - '@deepseek-ai/schemastery@3.20.0-alpha.3'
+
 verifyDepsBeforeRun: false
