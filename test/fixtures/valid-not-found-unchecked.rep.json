@@ -4,7 +4,7 @@
   "createdAt": "2026-01-15T10:00:00.000Z",
   "generator": {
     "name": "dsh-research-core fixture builder",
-    "version": "0.1.7"
+    "version": "0.1.8"
   },
   "snapshots": [
     {
@@ -48,7 +48,7 @@
       ],
       "provenance": {
         "plugin": "dsh-research-core",
-        "version": "0.1.7",
+        "version": "0.1.8",
         "method": "fixture build (recorded empty Crossref response)",
         "retrievedAt": "2026-01-15T10:00:00.000Z"
       },
@@ -105,7 +105,7 @@
     "topic": "fixture-not-found",
     "generator": {
       "name": "dsh-research-core fixture builder",
-      "version": "0.1.7"
+      "version": "0.1.8"
     },
     "recordFile": "rec-fixture-not-found.rep.json",
     "evidence": [
@@ -143,7 +143,7 @@
     },
     "integrity": {
       "algorithm": "sha256",
-      "manifestHash": "1f1dc13666d348785918eb68ea01ffbb30f0f61d903c27ea093d3de87f9d4fda",
+      "manifestHash": "7cc88fbe1c4862ffe26cbb329507d664ef024c3d5d09716c1840135e30c44f0f",
       "sealedAt": "2026-01-15T10:00:00.000Z"
     }
   }
