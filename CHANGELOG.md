@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: all five READMEs now carry the "current version" line under the title (`0.1.15`, matching `package.json`). No code/API change.
+
 ## [0.1.15] - 2026-12-13
 
 ### Changed

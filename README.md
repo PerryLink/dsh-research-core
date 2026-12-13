@@ -7,6 +7,8 @@
 
 # @perrylink/dsh-research-core
 
+Current version `0.1.15`.
+
 **REP v1 — the shared Research Evidence Protocol for the DSH research plugin family.**
 
 *One protocol, one store, one verifier. Every research plugin speaks the same evidence language, and anyone can recompute what it claims.*
