@@ -242,7 +242,7 @@ RESULT     verified
 
 ## मूल्यांकन
 
-![dsh-research-core: dsh-rep-verify का असली रन — सील फिर से गणना में OK, 1 snapshot फिर से हैश, 1/1 उद्धरण पुनःस्थापित, RESULT verified; फिर सील के बाद संपादित एक रिकॉर्ड seal MISMATCH और RESULT FAILED बताता है](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
+![dsh-research-core: dsh-rep-verify का इलस्ट्रेटिव मॉकअप — सील फिर से गणना में OK, 1 snapshot फिर से हैश, 1/1 उद्धरण पुनःस्थापित, RESULT verified; फिर सील के बाद संपादित एक रिकॉर्ड seal MISMATCH और RESULT FAILED बताता है](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `dsh-rep-verify` का असली आउटपुट — पहले `test/fixtures/valid-sealed.rep.json` अपने ही snapshot से बनी `objects/` डायरेक्टरी के विरुद्ध सत्यापित (सील फिर से गणना, बाइट्स फिर से हैश, उद्धृत एंकर पुनःस्थापित); फिर `test/fixtures/invalid-manifest-seal.rep.json`, यानी वही रिकॉर्ड जिसका शीर्षक सील के बाद बदला गया, जिसे वेरिफ़ायर अस्वीकार करता है। एग्ज़िट कोड: 0 सत्यापित, 1 विफल, 2 उपयोग/IO।*
 

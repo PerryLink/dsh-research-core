@@ -242,7 +242,7 @@ Cada diario es de solo adición. Una línea corrupta falla de forma ruidosa con 
 
 ## Evaluación
 
-![dsh-research-core: una ejecución real de dsh-rep-verify — sello recompuesto OK, 1 snapshot rehasheado, 1/1 citas reubicadas, RESULT verified; después un registro editado tras el sellado informa seal MISMATCH y RESULT FAILED](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
+![dsh-research-core: una mockup ilustrativo (salida real renderizada) de dsh-rep-verify — sello recompuesto OK, 1 snapshot rehasheado, 1/1 citas reubicadas, RESULT verified; después un registro editado tras el sellado informa seal MISMATCH y RESULT FAILED](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-demo.gif)
 
 *Animado: la salida real de `dsh-rep-verify` el 2026-11-21 — primero `test/fixtures/valid-sealed.rep.json` verificado contra un directorio `objects/` construido a partir de su propio snapshot (el sello se recompone, los bytes se rehashean y el ancla citada se reubica); después `test/fixtures/invalid-manifest-seal.rep.json`, el mismo registro con su título editado tras el sellado, que el verificador rechaza. Códigos de salida: 0 verificado, 1 fallido, 2 uso/IO.*
 
