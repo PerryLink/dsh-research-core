@@ -105,6 +105,7 @@ dsh plugin --profile <name> remove @perrylink/dsh-research-core       # 卸载
 ## 快速上手（作为库）
 
 ```ts
+// illustrative: `bytes`, `record`, `anchors` and `provenance` come from the surrounding plugin
 import {
   buildManifest, sealManifest, validateRep, verifyManifestSeal,
   snapshotIdOf, canonicalJson, toSarif, renderRecordMarkdown,
@@ -150,7 +151,9 @@ dsh-rep-verify <record.rep.json> [--objects <dir>] [--json] [--sarif]
 
 ```text
 record     rec-fixture-sealed
-manifest   9425dcf5… (sha256)
+file       /…/valid-sealed.rep.json
+file sha256 c544b355… (sha256)
+manifest   ab935dd9… (sha256)
 seal       recomputed OK
 snapshots  1 ok · 0 missing · 0 tampered
 quotes     1/1 re-located verbatim
@@ -246,6 +249,7 @@ pnpm run typecheck     # 源码 + 测试（strict + exactOptionalPropertyTypes�
 pnpm test              # vitest
 pnpm run build         # tsc → lib/
 pnpm run verify:package
+UPDATE_FIXTURES=1 pnpm test   # 有意变更后重新生成 golden fixtures
 ```
 
 ## 许可

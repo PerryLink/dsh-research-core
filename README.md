@@ -120,6 +120,7 @@ All REP hashes are computed over canonical JSON: object keys sorted by UTF-16 co
 ## Quick start (library)
 
 ```ts
+// illustrative: `bytes`, `record`, `anchors` and `provenance` come from the surrounding plugin
 import {
   buildManifest, sealManifest, validateRep, verifyManifestSeal,
   snapshotIdOf, canonicalJson, toSarif, renderRecordMarkdown,
@@ -165,7 +166,9 @@ dsh-rep-verify <record.rep.json> [--objects <dir>] [--json] [--sarif]
 
 ```text
 record     rec-fixture-sealed
-manifest   9425dcf5… (sha256)
+file       /…/valid-sealed.rep.json
+file sha256 c544b355… (sha256)
+manifest   ab935dd9… (sha256)
 seal       recomputed OK
 snapshots  1 ok · 0 missing · 0 tampered
 quotes     1/1 re-located verbatim

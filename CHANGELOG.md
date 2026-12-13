@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-13
+
+### Fixed
+
+- README quickstart: the `dsh-rep-verify` sample output now matches the current CLI (adds `file` / `file sha256` lines and the current manifest seal hash), the library snippet is marked illustrative, and the Simplified-Chinese development block regains the `UPDATE_FIXTURES=1 pnpm test` line.
 ## [0.1.13] - 2026-12-13
 
 ### Fixed
