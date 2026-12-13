@@ -269,12 +269,6 @@ UPDATE_FIXTURES=1 pnpm test   # regenerate golden fixtures after an intentional 
 
 Apache-2.0. रनटाइम में कोई तृतीय-पक्ष कोड नहीं; डेवलपमेंट निर्भरताएँ MIT/Apache-2.0 टूलिंग हैं।
 
-## संगतता
-
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (2026-12-13 को सत्यापित)
-- Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें; होस्ट अनुबंध `docs/compatibility.md` में
-
-
 ## परिवार और आभार
 
 <details>
