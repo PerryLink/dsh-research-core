@@ -249,6 +249,12 @@ Cada diário é somente-adição. Uma linha corrompida falha ruidosamente com ar
 
 *Animado: a saída real do `dsh-rep-verify` em 2026-11-21 — primeiro `test/fixtures/valid-sealed.rep.json` verificado contra um diretório `objects/` construído a partir do seu próprio snapshot (o selo é recomposto, os bytes re-hasheados e a âncora citada relocalizada); depois `test/fixtures/invalid-manifest-seal.rep.json`, o mesmo registro com o título editado após a selagem, que o verificador recusa. Códigos de saída: 0 verificado, 1 falhou, 2 uso/IO.*
 
+**Captura real da interface web do DSH** (2026-12-13, DSH 0.3.0-rc.1): a página de detalhes do plugin em Plugins → Installed após instalar este pacote num `DSH_HOME` isolado com `dsh plugin --profile web add` e servi-lo com `dsh web` — o nome Research Core (REP v1), o selo v0.1.15, o id de pacote @perrylink/dsh-research-core, a descrição, o interruptor de ativação e o estado dos componentes `1 total · 1 running`.
+
+![dsh-research-core captura real da interface web do DSH: a página de detalhes do plugin em Plugins → Installed com o nome Research Core (REP v1), o selo v0.1.15 e o estado dos componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
+
+*Esta imagem é uma captura real da interface web do DSH, não um render; as imagens anteriores continuam mockups ilustrativos.*
+
 Este pacote **não tem nem reivindica números de precision/recall**: é infraestrutura de protocolo, não um detector. O que é medido:
 
 - **115 testes unitários/de integração** em 11 arquivos (`pnpm test`), cobrindo: determinismo do JSON canônico, vetores SHA-256, avaliação de afirmações (5 caminhos de veredicto), validação de invariantes, adulteração da cadeia de auditoria, selagem de manifest, durabilidade do armazenamento, detecção de adulteração, montagem/desmontagem no Cordis, a ponte com o research-report e os códigos de saída da CLI.

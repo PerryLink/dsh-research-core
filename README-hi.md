@@ -249,6 +249,12 @@ RESULT     verified
 
 *एनिमेटेड: 2026-11-21 को `dsh-rep-verify` का असली आउटपुट — पहले `test/fixtures/valid-sealed.rep.json` अपने ही snapshot से बनी `objects/` डायरेक्टरी के विरुद्ध सत्यापित (सील फिर से गणना, बाइट्स फिर से हैश, उद्धृत एंकर पुनःस्थापित); फिर `test/fixtures/invalid-manifest-seal.rep.json`, यानी वही रिकॉर्ड जिसका शीर्षक सील के बाद बदला गया, जिसे वेरिफ़ायर अस्वीकार करता है। एग्ज़िट कोड: 0 सत्यापित, 1 विफल, 2 उपयोग/IO।*
 
+**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13, DSH 0.3.0-rc.1): इस पैकेज को अलग `DSH_HOME` में `dsh plugin --profile web add` से इंस्टॉल करके `dsh web` से चलाने के बाद का Plugins → Installed प्लगइन विवरण पृष्ठ — नाम Research Core (REP v1), संस्करण बैज v0.1.15, पैकेज id @perrylink/dsh-research-core, विवरण, सक्रिय करने का टॉगल और कंपोनेंट स्थिति `1 total · 1 running`।
+
+![dsh-research-core का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम Research Core (REP v1), संस्करण बैज v0.1.15 और कंपोनेंट स्थिति 1 total · 1 running दिखती है](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
+
+*यह चित्र DSH वेब UI का वास्तविक स्क्रीनशॉट है, रेंडर नहीं; ऊपर के पुराने चित्र अभी भी इलस्ट्रेटिव मॉकअप हैं।*
+
 इस पैकेज के **precision/recall के आँकड़े न हैं और न यह उनका दावा करता है**: यह प्रोटोकॉल इंफ़्रास्ट्रक्चर है, डिटेक्टर नहीं। जो मापा जाता है:
 
 - **11 फ़ाइलों में 115 यूनिट/इंटीग्रेशन टेस्ट** (`pnpm test`), जो कवर करते हैं: कैनोनिकल JSON की नियतात्मकता, SHA-256 वेक्टर, दावा मूल्यांकन (5 वर्डिक्ट पथ), इनवेरिएंट वैलिडेशन, ऑडिट चेन से छेड़छाड़, manifest सीलिंग, स्टोर टिकाऊपन, छेड़छाड़ पकड़ना, Cordis माउंट/डिस्पोज़, research-report पुल और CLI एग्ज़िट कोड।

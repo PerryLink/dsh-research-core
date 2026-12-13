@@ -251,6 +251,12 @@ Every journal is append-only. A corrupt journal line fails loud with file and li
 
 *Animated: the real `dsh-rep-verify` output on 2026-11-21 — first `test/fixtures/valid-sealed.rep.json` verified against an `objects/` directory built from its own snapshot (the seal is recomputed, the bytes re-hashed, the quoted anchor re-located); then `test/fixtures/invalid-manifest-seal.rep.json`, the same record with its title edited after sealing, which the verifier refuses. Exit codes: 0 verified, 1 failed, 2 usage/IO.*
 
+**Real DSH Web UI screenshot** (2026-12-13, DSH 0.3.0-rc.1): the Plugins → Installed detail page after installing this package into an isolated `DSH_HOME` with `dsh plugin --profile web add` and serving it with `dsh web` — the name Research Core (REP v1), the v0.1.15 badge, the package id @perrylink/dsh-research-core, the description, the enable toggle and the Components status `1 total · 1 running`.
+
+![dsh-research-core real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name Research Core (REP v1), the v0.1.15 badge and the component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the older images above remain illustrative mockups.*
+
 There are **no precision/recall numbers for this package** and it does not claim any: it is protocol infrastructure, not a detector. What is measured:
 
 - **115 unit/integration tests** across 11 files (`pnpm test`), covering: canonical JSON determinism, SHA-256 vectors, claim evaluation (5 verdict paths), invariant validation, audit-chain tampering, manifest sealing, store durability, tamper detection, Cordis mount/dispose, the research-report bridge, and the CLI exit codes.

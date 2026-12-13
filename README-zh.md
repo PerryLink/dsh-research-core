@@ -233,6 +233,12 @@ RESULT     verified
 
 *动图是 2026-11-21 真实运行的 `dsh-rep-verify` 输出 —— 先用由该记录自身快照生成的 `objects/` 目录校验 `test/fixtures/valid-sealed.rep.json`（重算密封、重算字节哈希、回定位被引用锚点）；再校验 `test/fixtures/invalid-manifest-seal.rep.json`，也就是同一份记录在密封后被改了标题，校验器直接拒绝。退出码：0 通过、1 失败、2 用法/IO 错误。*
 
+**真实 DSH Web UI 截图**（2026-12-13，DSH 0.3.0-rc.1）：在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包、再以 `dsh web` 启动后拍下的 Plugins → Installed 插件详情页 —— 名称 Research Core (REP v1)、版本徽章 v0.1.15、包 id @perrylink/dsh-research-core、描述、启用开关，以及真实的组件状态 `1 total · 1 running`。
+
+![dsh-research-core 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Research Core (REP v1)、版本徽章 v0.1.15 与组件状态 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
+
+*本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
+
 本包**没有也不声称** precision/recall —— 它是协议基础设施，不是检测器。已量测的是：
 
 - **115 个单元/集成测试**（11 个文件，`pnpm test`）：canonical JSON 确定性、SHA-256 向量、claim 五条 verdict 路径、不变量校验、审计链篡改、manifest 密封、存储持久化与篡改检测、Cordis 挂载/卸载、research-report 桥、CLI 退出码。

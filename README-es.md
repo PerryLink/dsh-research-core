@@ -249,6 +249,12 @@ Cada diario es de solo adición. Una línea corrupta falla de forma ruidosa con 
 
 *Animado: la salida real de `dsh-rep-verify` el 2026-11-21 — primero `test/fixtures/valid-sealed.rep.json` verificado contra un directorio `objects/` construido a partir de su propio snapshot (el sello se recompone, los bytes se rehashean y el ancla citada se reubica); después `test/fixtures/invalid-manifest-seal.rep.json`, el mismo registro con su título editado tras el sellado, que el verificador rechaza. Códigos de salida: 0 verificado, 1 fallido, 2 uso/IO.*
 
+**Captura real de la interfaz web de DSH** (2026-12-13, DSH 0.3.0-rc.1): la página de detalle del plugin en Plugins → Installed tras instalar este paquete en un `DSH_HOME` aislado con `dsh plugin --profile web add` y servirlo con `dsh web` — el nombre Research Core (REP v1), la insignia v0.1.15, el id de paquete @perrylink/dsh-research-core, la descripción, el interruptor de activación y el estado de los componentes `1 total · 1 running`.
+
+![dsh-research-core captura real de la interfaz web de DSH: la página de detalle del plugin en Plugins → Installed con el nombre Research Core (REP v1), la insignia v0.1.15 y el estado de los componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
+
+*Esta imagen es una captura real de la interfaz web de DSH, no un render; las imágenes anteriores siguen siendo mockups ilustrativos.*
+
 Este paquete **no tiene ni reclama cifras de precision/recall**: es infraestructura de protocolo, no un detector. Lo que se mide:
 
 - **115 tests unitarios/de integración** en 11 archivos (`pnpm test`), que cubren: determinismo del JSON canónico, vectores SHA-256, evaluación de afirmaciones (5 rutas de veredicto), validación de invariantes, manipulación de la cadena de auditoría, sellado de manifests, durabilidad del almacén, detección de alteraciones, montaje/desmontaje en Cordis, el puente con research-report y los códigos de salida de la CLI.
