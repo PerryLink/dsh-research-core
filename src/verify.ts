@@ -243,15 +243,86 @@ export async function verifyRecord(record: unknown, options: VerifyRecordOptions
 
   if (options.verifyQuotes !== false && reader !== undefined) {
     const texts = await snapshotTexts(doc, reader)
+    const checkAnchorRange = (
+      rawAnchor: Record<string, unknown>,
+      snapshotId: HashRef,
+      path: string,
+      label: string,
+    ): void => {
+      const rawRange = rawAnchor['charRange']
+      if (rawRange === undefined) return
+      if (!isRecord(rawRange)) {
+        issues.push({
+          code: 'verify.anchor_range_invalid',
+          path,
+          message: `anchor ${label} has a non-object charRange`,
+          severity: 'error',
+        })
+        return
+      }
+      const start = rawRange['start']
+      const end = rawRange['end']
+      if (
+        typeof start !== 'number' ||
+        typeof end !== 'number' ||
+        !Number.isInteger(start) ||
+        !Number.isInteger(end) ||
+        start < 0 ||
+        end <= start
+      ) {
+        issues.push({
+          code: 'verify.anchor_range_invalid',
+          path,
+          message: `anchor ${label} has an invalid charRange (${String(start)}-${String(end)})`,
+          severity: 'error',
+        })
+        return
+      }
+      if (rawAnchor['kind'] === 'char' && rawAnchor['value'] !== `c.${start}-${end}`) {
+        issues.push({
+          code: 'verify.anchor_value_mismatch',
+          path,
+          message: `char anchor ${label} value ${JSON.stringify(rawAnchor['value'])} does not match its charRange ${start}-${end}`,
+          severity: 'error',
+        })
+      }
+      const text = texts.get(snapshotId)
+      if (text === undefined) return
+      if (end > text.length) {
+        issues.push({
+          code: 'verify.anchor_range_out_of_bounds',
+          path,
+          message: `anchor ${label} charRange ${start}-${end} exceeds the snapshot length ${text.length}`,
+          severity: 'error',
+        })
+        return
+      }
+      // charRange is validated for shape/bounds; legacy producers record
+      // offsets from different text normalizations, so content alignment is
+      // not enforced here (quote presence is checked separately).
+    }
     for (const [evidenceIndex, rawEvidence] of doc.evidence.entries()) {
       if (!isRecord(rawEvidence) || !Array.isArray(rawEvidence['anchors'])) continue
       const evidenceId = typeof rawEvidence['evidenceId'] === 'string' ? rawEvidence['evidenceId'] : `evidence[${evidenceIndex}]`
-      for (const rawAnchor of rawEvidence['anchors']) {
+      for (const [anchorIndex, rawAnchor] of rawEvidence['anchors'].entries()) {
         if (!isRecord(rawAnchor)) continue
-        const quote = rawAnchor['quote']
         const snapshotId = rawAnchor['snapshotId']
-        if (typeof quote !== 'string' || quote === '' || !isHashRef(snapshotId)) continue
         const value = typeof rawAnchor['value'] === 'string' ? rawAnchor['value'] : ''
+        const anchorPath = `/evidence/${evidenceIndex}/anchors/${anchorIndex}`
+        if (isHashRef(snapshotId)) {
+          checkAnchorRange(rawAnchor, snapshotId, anchorPath, `${evidenceId} ${value}`)
+        }
+        const quote = rawAnchor['quote']
+        if (quote !== undefined && typeof quote !== 'string') {
+          issues.push({
+            code: 'verify.anchor_quote_invalid',
+            path: anchorPath,
+            message: `quote for anchor ${value} of ${evidenceId} must be a string`,
+            severity: 'error',
+          })
+          continue
+        }
+        if (typeof quote !== 'string' || quote === '' || !isHashRef(snapshotId)) continue
         const found = quoteIn(texts.get(snapshotId), quote)
         anchors.push({ evidenceId, snapshotId, value, quote, found })
         if (!found) {
@@ -262,6 +333,43 @@ export async function verifyRecord(record: unknown, options: VerifyRecordOptions
             severity: 'error',
           })
         }
+      }
+    }
+    for (const [claimIndex, rawClaim] of doc.claims.entries()) {
+      if (!isRecord(rawClaim)) continue
+      const rawLocator = rawClaim['locator']
+      if (!isRecord(rawLocator)) continue
+      const quote = rawLocator['quote']
+      const snapshotId = rawLocator['snapshotId']
+      const claimId = typeof rawClaim['claimId'] === 'string' ? rawClaim['claimId'] : `claim[${claimIndex}]`
+      const value = typeof rawLocator['value'] === 'string' ? rawLocator['value'] : ''
+      const locatorPath = `/claims/${claimIndex}/locator`
+      if (isHashRef(snapshotId)) {
+        checkAnchorRange(rawLocator, snapshotId, locatorPath, `claim ${claimId} ${value}`)
+      }
+      if (quote !== undefined && typeof quote !== 'string') {
+        issues.push({
+          code: 'verify.anchor_quote_invalid',
+          path: locatorPath,
+          message: `locator quote for claim ${claimId} must be a string`,
+          severity: 'error',
+        })
+        continue
+      }
+      if (typeof quote !== 'string' || quote === '' || !isHashRef(snapshotId)) continue
+      const found = quoteIn(texts.get(snapshotId), quote)
+      anchors.push({ evidenceId: claimId, snapshotId, value, quote, found })
+      const verdict = typeof rawClaim['verdict'] === 'string' ? rawClaim['verdict'] : undefined
+      const checks = Array.isArray(rawClaim['checks']) ? rawClaim['checks'] : []
+      const explainsAbsence = verdict === 'disproven' || checks.some(check =>
+        isRecord(check) && check['check'] === 'quote-span' && check['status'] === 'fail')
+      if (!found && !explainsAbsence) {
+        issues.push({
+          code: 'verify.quote_not_found',
+          path: `/claims/${claimIndex}/locator`,
+          message: `locator quote for claim ${claimId} is not present verbatim in ${snapshotId}`,
+          severity: 'error',
+        })
       }
     }
   }
@@ -347,12 +455,25 @@ export async function evidenceTextsOf(
   record: Pick<ResearchRecord, 'snapshots'>,
   evidence: readonly Evidence[],
   reader: SnapshotReader,
-): Promise<Array<{ evidenceId: string; texts: string[]; integrity: 'ok' | 'tampered' | 'missing' | 'unknown'; binaryOnly: boolean }>> {
+): Promise<Array<{
+  evidenceId: string
+  texts: string[]
+  textsBySnapshot: Record<string, string>
+  integrity: 'ok' | 'tampered' | 'missing' | 'unknown'
+  binaryOnly: boolean
+}>> {
   const byId = new Map<string, Snapshot>()
   for (const snapshot of record.snapshots) byId.set(snapshot.snapshotId, snapshot)
-  const result: Array<{ evidenceId: string; texts: string[]; integrity: 'ok' | 'tampered' | 'missing' | 'unknown'; binaryOnly: boolean }> = []
+  const result: Array<{
+    evidenceId: string
+    texts: string[]
+    textsBySnapshot: Record<string, string>
+    integrity: 'ok' | 'tampered' | 'missing' | 'unknown'
+    binaryOnly: boolean
+  }> = []
   for (const item of evidence) {
     const texts: string[] = []
+    const textsBySnapshot: Record<string, string> = {}
     let integrity: 'ok' | 'tampered' | 'missing' | 'unknown' = 'ok'
     let textual = false
     for (const snapshotId of item.snapshotIds) {
@@ -374,9 +495,10 @@ export async function evidenceTextsOf(
       if (text !== undefined) {
         textual = true
         texts.push(text)
+        textsBySnapshot[snapshotId] = text
       }
     }
-    result.push({ evidenceId: item.evidenceId, texts, integrity, binaryOnly: !textual })
+    result.push({ evidenceId: item.evidenceId, texts, textsBySnapshot, integrity, binaryOnly: !textual })
   }
   return result
 }

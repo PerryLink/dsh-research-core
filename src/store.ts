@@ -18,7 +18,7 @@
  * @module @perrylink/dsh-research-core/store
  */
 
-import { appendFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, open, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises'
 import { randomBytes } from 'node:crypto'
 import path from 'node:path'
 import { createAuditEvent } from './audit.ts'
@@ -274,7 +274,18 @@ export class EvidenceStore {
 
   /** Run one write while holding the store's write lock. */
   async #locked<T>(body: () => Promise<T>): Promise<T> {
-    const run = this.#tail.then(body, body)
+    const run = this.#tail.then(async () => {
+      const release = await this.#acquireFileLock()
+      try {
+        // Another store instance may have appended while we waited: refresh
+        // in-memory journals before mutating so writes and the audit chain
+        // continue from the on-disk state.
+        await this.#reloadState()
+        return await body()
+      } finally {
+        await release()
+      }
+    })
     this.#tail = run.then(
       () => undefined,
       () => undefined,
@@ -282,10 +293,47 @@ export class EvidenceStore {
     return run
   }
 
-  /** Read every journal into memory and create the directory skeleton. */
-  async #load(): Promise<void> {
-    await mkdir(this.objectsDir, { recursive: true })
-    await mkdir(this.recordsDir, { recursive: true })
+  /** Cross-instance write lock backed by an exclusively-created lock file. */
+  async #acquireFileLock(): Promise<() => Promise<void>> {
+    await mkdir(this.root, { recursive: true })
+    const lockPath = path.join(this.root, '.write.lock')
+    const deadline = Date.now() + 5_000
+    for (;;) {
+      try {
+        const handle = await open(lockPath, 'wx')
+        await handle.writeFile(JSON.stringify({ pid: process.pid, at: new Date().toISOString() }))
+        await handle.close()
+        return async () => {
+          try {
+            await unlink(lockPath)
+          } catch {
+            // The lock may already be gone after a crash cleanup.
+          }
+        }
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+        try {
+          const info = await stat(lockPath)
+          if (Date.now() - info.mtimeMs > 30_000) {
+            await unlink(lockPath)
+            continue
+          }
+        } catch {
+          // The owner released it between open and stat; retry immediately.
+        }
+        if (Date.now() > deadline) throw new RepStoreError('IO', 'timed out waiting for the REP store write lock')
+        await new Promise(resolve => setTimeout(resolve, 10))
+      }
+    }
+  }
+
+  /** Re-read every journal from disk into memory (used under the write lock). */
+  async #reloadState(): Promise<void> {
+    this.#snapshots.clear()
+    this.#evidence.clear()
+    this.#evidenceChecks.clear()
+    this.#claimRegistrations.clear()
+    this.#verdicts.clear()
     for (const snapshot of await readJournal<Snapshot>(path.join(this.root, 'snapshots.jsonl'))) {
       if (!this.#snapshots.has(snapshot.snapshotId)) this.#snapshots.set(snapshot.snapshotId, snapshot)
     }
@@ -303,6 +351,13 @@ export class EvidenceStore {
     }
     this.#audits = await readJournal<AuditEvent>(path.join(this.root, 'audits.jsonl'))
     this.#lastAuditHash = this.#audits.at(-1)?.hash
+  }
+
+  /** Read every journal into memory and create the directory skeleton. */
+  async #load(): Promise<void> {
+    await mkdir(this.objectsDir, { recursive: true })
+    await mkdir(this.recordsDir, { recursive: true })
+    await this.#reloadState()
   }
 
   /** Append one audit event to the chain (also in memory). */
@@ -486,15 +541,15 @@ export class EvidenceStore {
       }
       this.#assertProbe({ snapshots: bound, evidence: [evidence], claims: [], label: `evidence ${evidenceId}`, code: 'INVALID_EVIDENCE' })
       for (const check of evidence.checks ?? []) this.#assertCheck(check)
-      if (this.#evidence.size >= (this.#options.maxEvidence ?? 10_000)) {
-        throw new RepStoreError('LIMIT_EXCEEDED', 'evidence limit reached; seal or prune the store first')
-      }
       const existing = this.#evidence.get(evidenceId)
       if (existing !== undefined) {
         if (canonicalJson(existing) !== canonicalJson(evidence)) {
           throw new RepStoreError('EVIDENCE_CONFLICT', `evidence ${evidenceId} is already registered with different content`)
         }
         return { evidence: existing, deduplicated: true }
+      }
+      if (this.#evidence.size >= (this.#options.maxEvidence ?? 10_000)) {
+        throw new RepStoreError('LIMIT_EXCEEDED', 'evidence limit reached; seal or prune the store first')
       }
       await this.#append('evidence.jsonl', evidence)
       this.#evidence.set(evidenceId, evidence)
@@ -563,15 +618,15 @@ export class EvidenceStore {
         label: `claim ${claimId}`,
         code: 'INVALID_CLAIM',
       })
-      if (this.#claimRegistrations.size >= (this.#options.maxClaims ?? 10_000)) {
-        throw new RepStoreError('LIMIT_EXCEEDED', 'claim limit reached; seal or prune the store first')
-      }
       const existing = this.#claimRegistrations.get(claimId)
       if (existing !== undefined) {
         if (canonicalJson(existing) !== canonicalJson(claim)) {
           throw new RepStoreError('CLAIM_CONFLICT', `claim ${claimId} is already registered with different content`)
         }
         return { claim: this.getClaimFromState(claimId) ?? existing, deduplicated: true }
+      }
+      if (this.#claimRegistrations.size >= (this.#options.maxClaims ?? 10_000)) {
+        throw new RepStoreError('LIMIT_EXCEEDED', 'claim limit reached; seal or prune the store first')
       }
       await this.#append('claims.jsonl', claim)
       this.#claimRegistrations.set(claimId, claim)

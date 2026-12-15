@@ -38,6 +38,8 @@ export interface ClaimEvidenceText {
   readonly evidenceId: string
   /** Decoded text of every textual snapshot (binary snapshots contribute nothing). */
   readonly texts: readonly string[]
+  /** Decoded text per bound snapshot, so a locator can be checked in its own snapshot. */
+  readonly textsBySnapshot?: Readonly<Record<string, string>>
   /** Worst integrity state across the evidence's snapshots. */
   readonly integrity: SnapshotIntegrityStatus | 'unknown'
   /** True when the evidence only has snapshots that cannot be read as text. */
@@ -233,7 +235,14 @@ export function evaluateClaim(
         })
         continue
       }
-      if (texts.length === 0) {
+      const mapped = evidence.flatMap(item => {
+        if (item.textsBySnapshot === undefined) return []
+        const text = item.textsBySnapshot[anchor.snapshotId]
+        return text === undefined ? [] : [text]
+      })
+      const hasMapping = evidence.some(item => item.textsBySnapshot !== undefined)
+      const anchorTexts = hasMapping ? mapped : texts
+      if (anchorTexts.length === 0) {
         checks.push({
           checkId: checkIdOf(claim.claimId, 'quote-span', index),
           check: 'quote-span',
@@ -245,7 +254,7 @@ export function evaluateClaim(
         })
         continue
       }
-      const located = findQuote(quote, texts)
+      const located = findQuote(quote, anchorTexts)
       checks.push({
         checkId: checkIdOf(claim.claimId, 'quote-span', index),
         check: 'quote-span',

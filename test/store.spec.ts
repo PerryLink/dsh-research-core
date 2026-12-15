@@ -38,7 +38,7 @@ afterEach(async () => {
 })
 
 /** Build a store with a frozen clock. */
-function makeStore(options: { maxSnapshotBytes?: number } = {}): EvidenceStore {
+function makeStore(options: { maxSnapshotBytes?: number; maxEvidence?: number; maxClaims?: number } = {}): EvidenceStore {
   return new EvidenceStore(root, {
     ...options,
     now: () => new Date(AT),
@@ -46,7 +46,7 @@ function makeStore(options: { maxSnapshotBytes?: number } = {}): EvidenceStore {
 }
 
 /** Capture the article and register evidence + one claim. */
-async function seed(store: EvidenceStore): Promise<{ evidenceId: string; claimId: string; snapshotId: string }> {
+async function seed(store: EvidenceStore): Promise<{ evidenceId: string; claimId: string; snapshotId: HashRef }> {
   const { snapshot } = await store.capture({
     bytes: TEXT,
     mediaType: 'text/plain',
@@ -61,8 +61,8 @@ async function seed(store: EvidenceStore): Promise<{ evidenceId: string; claimId
       {
         snapshotId: snapshot.snapshotId,
         kind: 'char',
-        value: 'c.52-119',
-        charRange: { start: 52, end: 119 },
+        value: `c.${TEXT.indexOf(QUOTE)}-${TEXT.indexOf(QUOTE) + QUOTE.length}`,
+        charRange: { start: TEXT.indexOf(QUOTE), end: TEXT.indexOf(QUOTE) + QUOTE.length },
         quote: QUOTE,
       },
     ],
@@ -76,13 +76,56 @@ async function seed(store: EvidenceStore): Promise<{ evidenceId: string; claimId
     locator: {
       snapshotId: snapshot.snapshotId,
       kind: 'char',
-      value: 'c.52-119',
-      charRange: { start: 52, end: 119 },
+      value: `c.${TEXT.indexOf(QUOTE)}-${TEXT.indexOf(QUOTE) + QUOTE.length}`,
+      charRange: { start: TEXT.indexOf(QUOTE), end: TEXT.indexOf(QUOTE) + QUOTE.length },
       quote: QUOTE,
     },
   })
   return { evidenceId: evidence.evidenceId, claimId: claim.claimId, snapshotId: snapshot.snapshotId }
 }
+
+describe('capacity limits', () => {
+  it('still dedupes an evidence re-registration when the store is at maxEvidence', async () => {
+    const store = makeStore({ maxEvidence: 1 })
+    const first = await seed(store)
+    const again = await store.addEvidence({
+      evidenceId: first.evidenceId,
+      title: 'Synthetic article',
+      sourceRef: { kind: 'file', id: 'fixtures/article.txt', retrievedAt: AT },
+      snapshotIds: [first.snapshotId],
+      anchors: [{
+        snapshotId: first.snapshotId,
+        kind: 'char',
+        value: `c.${TEXT.indexOf(QUOTE)}-${TEXT.indexOf(QUOTE) + QUOTE.length}`,
+        charRange: { start: TEXT.indexOf(QUOTE), end: TEXT.indexOf(QUOTE) + QUOTE.length },
+        quote: QUOTE,
+      }],
+      provenance: { plugin: 'test', version: '1.0.0', method: 'unit test', retrievedAt: AT },
+    })
+    expect(again.deduplicated).toBe(true)
+    expect(again.evidence.evidenceId).toBe(first.evidenceId)
+  })
+
+  it('still dedupes a claim re-registration when the store is at maxClaims', async () => {
+    const store = makeStore({ maxClaims: 1 })
+    const first = await seed(store)
+    const again = await store.addClaim({
+      claimId: first.claimId,
+      text: 'The trial reports t(28) = 2.50 with p = .018.',
+      type: 'result',
+      evidenceRefs: [first.evidenceId],
+      locator: {
+        snapshotId: first.snapshotId,
+        kind: 'char',
+        value: `c.${TEXT.indexOf(QUOTE)}-${TEXT.indexOf(QUOTE) + QUOTE.length}`,
+        charRange: { start: TEXT.indexOf(QUOTE), end: TEXT.indexOf(QUOTE) + QUOTE.length },
+        quote: QUOTE,
+      },
+    })
+    expect(again.deduplicated).toBe(true)
+    expect(again.claim.claimId).toBe(first.claimId)
+  })
+})
 
 describe('capture', () => {
   it('stores content-addressed objects and dedupes identical bytes', async () => {
@@ -240,6 +283,87 @@ describe('sealing', () => {
 
     const onDisk = JSON.parse(await readFile(result.recordPath, 'utf8')) as unknown
     expect(onDisk).toEqual(JSON.parse(JSON.stringify(result.record)) as unknown)
+  })
+
+  it('detects a tampered claim locator quote or charRange during verification', async () => {
+    const store = makeStore()
+    const { claimId } = await seed(store)
+    await store.verifyClaim(claimId)
+    const result = await store.seal({ title: 'Tamper locator', topic: 'tamper-locator', generator: GENERATOR })
+    const mutated = JSON.parse(JSON.stringify(result.record)) as {
+      claims: Array<{ locator?: { quote?: string; charRange?: { start: number; end: number } } }>
+    }
+    mutated.claims[0]!.locator!.quote = 'a quote that is not in the snapshot'
+    const quoteCheck = await verifyRecord(mutated, { objectsDir: store.objectsDir })
+    expect(quoteCheck.ok).toBe(false)
+    expect(quoteCheck.issues.map(issue => issue.code)).toContain('verify.quote_not_found')
+
+    const shifted = JSON.parse(JSON.stringify(result.record)) as {
+      claims: Array<{ locator?: { charRange?: { start: number; end: number } } }>
+    }
+    shifted.claims[0]!.locator!.charRange = { start: 0, end: 100000 }
+    const rangeCheck = await verifyRecord(shifted, { objectsDir: store.objectsDir })
+    expect(rangeCheck.ok).toBe(false)
+    expect(rangeCheck.issues.map(issue => issue.code)).toContain('verify.anchor_range_out_of_bounds')
+  })
+
+  it('checks charRange and char anchor values on non-quoted anchors', async () => {
+    const store = makeStore()
+    const { claimId } = await seed(store)
+    await store.verifyClaim(claimId)
+    const result = await store.seal({ title: 'Anchor metadata', topic: 'anchor-metadata', generator: GENERATOR })
+    const mutated = JSON.parse(JSON.stringify(result.record)) as {
+      evidence: Array<{ anchors: Array<Record<string, unknown>> }>
+    }
+    mutated.evidence[0]!.anchors[0] = {
+      ...mutated.evidence[0]!.anchors[0],
+      kind: 'paragraph',
+      value: 'para.1',
+      paragraph: 1,
+      charRange: { start: 0, end: 100000 },
+      quote: undefined,
+    }
+    delete mutated.evidence[0]!.anchors[0]!['quote']
+    const paragraphCheck = await verifyRecord(mutated, { objectsDir: store.objectsDir })
+    expect(paragraphCheck.ok).toBe(false)
+    expect(paragraphCheck.issues.map(issue => issue.code)).toContain('verify.anchor_range_out_of_bounds')
+
+    const reloaded = JSON.parse(JSON.stringify(result.record)) as {
+      evidence: Array<{ anchors: Array<Record<string, unknown>> }>
+    }
+    const anchor = reloaded.evidence[0]!.anchors[0]!
+    anchor['value'] = 'c.0-1'
+    const valueCheck = await verifyRecord(reloaded, { objectsDir: store.objectsDir })
+    expect(valueCheck.ok).toBe(false)
+    expect(valueCheck.issues.map(issue => issue.code)).toContain('verify.anchor_value_mismatch')
+  })
+
+  it('serializes writes across two store instances on the same root', async () => {
+    const first = makeStore()
+    const second = makeStore()
+    await second.ready()
+    const firstSeed = await seed(first)
+    const { snapshot } = await second.capture({
+      bytes: 'Second store article text.',
+      mediaType: 'text/plain',
+      sourceRef: { kind: 'file', id: 'fixtures/second.txt', retrievedAt: AT },
+    })
+    await second.addEvidence({
+      evidenceId: 'ev-second',
+      title: 'Second',
+      sourceRef: { kind: 'file', id: 'fixtures/second.txt', retrievedAt: AT },
+      snapshotIds: [snapshot.snapshotId],
+      anchors: [{ snapshotId: snapshot.snapshotId, kind: 'record', value: 'field:text' }],
+      provenance: { plugin: 'test', version: '1.0.0', method: 'unit test', retrievedAt: AT },
+    })
+    const lines = (await readFile(path.join(root, 'audits.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line) as { hash: string; prevHash?: string })
+    expect(lines.length).toBeGreaterThan(1)
+    for (let index = 1; index < lines.length; index += 1) {
+      expect(lines[index]!.prevHash).toBe(lines[index - 1]!.hash)
+    }
+    const reopened = makeStore()
+    expect(await reopened.getEvidence('ev-second')).toBeDefined()
+    expect(await reopened.getEvidence(firstSeed.evidenceId)).toBeDefined()
   })
 
   it('refuses to overwrite an existing sealed record', async () => {

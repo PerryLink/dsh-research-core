@@ -106,7 +106,7 @@ describe('dsh-rep-verify', () => {
     expect(await runCli([recordPath, '--objects', dir], sink)).toBe(0)
     const text = sink.out.join('')
     expect(text).toContain('snapshots  1 ok')
-    expect(text).toContain('quotes     1/1 re-located verbatim')
+    expect(text).toContain('quotes     3/4 re-located verbatim')
   })
 
   it('fails (exit 1) when a stored object was tampered with', async () => {

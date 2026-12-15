@@ -145,6 +145,17 @@ describe('evaluateClaim', () => {
     expect(result.verdict).toBe('verified')
   })
 
+  it('checks a locator quote only in the snapshot the locator names', () => {
+    const other = `sha256:${'b'.repeat(64)}` as HashRef
+    const evidence: ClaimEvidenceText[] = [
+      { evidenceId: 'ev-test', texts: ['alpha'], textsBySnapshot: { [SNAPSHOT]: 'alpha' }, integrity: 'ok', binaryOnly: false },
+      { evidenceId: 'ev-other', texts: ['beta'], textsBySnapshot: { [other]: 'beta' }, integrity: 'ok', binaryOnly: false },
+    ]
+    const result = evaluateClaim(claimOf('The quote says beta.', { type: 'quote', quote: 'beta' }), evidence)
+    expect(check(result.checks, 'quote-span').status).toBe('fail')
+    expect(result.verdict).toBe('disproven')
+  })
+
   it('flags a claim typed as a number that contains no number', () => {
     const result = evaluateClaim(claimOf('The effect was large.', { type: 'number', quote: 'The effect' }), [view(['The effect was large.'])])
     expect(result.verdict).toBe('insufficient')

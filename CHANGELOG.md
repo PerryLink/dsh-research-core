@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-15
+
 ### Fixed
 
-- Docs: all five READMEs now carry the "current version" line under the title (`0.1.15`, matching `package.json`). No code/API change.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+- Docs: all five READMEs now carry the "current version" line under the title (`0.1.16`, matching `package.json`). No code/API change.
 
 ## [0.1.15] - 2026-12-13
 

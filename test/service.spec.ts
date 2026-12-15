@@ -5,7 +5,7 @@
  * @module test/service.spec
  */
 
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
@@ -49,7 +49,13 @@ async function seed(ctx: Context): Promise<{ evidenceId: string; claimId: string
     evidenceId: 'ev-service',
     sourceRef: { kind: 'file', id: 'fixtures/service.txt', retrievedAt: AT },
     snapshotIds: [snapshot.snapshotId],
-    anchors: [{ snapshotId: snapshot.snapshotId, kind: 'char', value: 'c.10-77', charRange: { start: 10, end: 77 }, quote: QUOTE }],
+    anchors: [{
+      snapshotId: snapshot.snapshotId,
+      kind: 'char',
+      value: `c.${TEXT.indexOf(QUOTE)}-${TEXT.indexOf(QUOTE) + QUOTE.length}`,
+      charRange: { start: TEXT.indexOf(QUOTE), end: TEXT.indexOf(QUOTE) + QUOTE.length },
+      quote: QUOTE,
+    }],
     provenance: { plugin: 'test', version: '1', method: 'unit test', retrievedAt: AT },
   })
   const { claim } = await service.addClaim({
@@ -57,7 +63,13 @@ async function seed(ctx: Context): Promise<{ evidenceId: string; claimId: string
     text: 'The trial reports t(28) = 2.50 with p = .018.',
     type: 'result',
     evidenceRefs: [evidence.evidenceId],
-    locator: { snapshotId: snapshot.snapshotId, kind: 'char', value: 'c.10-77', charRange: { start: 10, end: 77 }, quote: QUOTE },
+    locator: {
+      snapshotId: snapshot.snapshotId,
+      kind: 'char',
+      value: `c.${TEXT.indexOf(QUOTE)}-${TEXT.indexOf(QUOTE) + QUOTE.length}`,
+      charRange: { start: TEXT.indexOf(QUOTE), end: TEXT.indexOf(QUOTE) + QUOTE.length },
+      quote: QUOTE,
+    },
   })
   return { evidenceId: evidence.evidenceId, claimId: claim.claimId }
 }
@@ -163,6 +175,21 @@ describe('research-report bridge', () => {
     const mirrored = await ctx.researchEvidence.mirrorToReport(evidenceId)
     expect(mirrored.id).toBe(evidenceId)
     expect(report.registered).toContain(evidenceId)
+  })
+
+  it('refuses to mirror a tampered REP snapshot', async () => {
+    const ctx = new Context()
+    const report = fakeReport()
+    ctx.provide('researchReport', report as unknown as never)
+    const fiber = await ctx.plugin(plugin, { root })
+    fibers.push(fiber as unknown as { dispose(): Promise<void> })
+    const { evidenceId } = await seed(ctx)
+    const evidence = await ctx.researchEvidence.getEvidence(evidenceId)
+    const snapshotId = evidence?.snapshotIds[0]
+    if (snapshotId === undefined) throw new Error('seed produced no snapshot')
+    await writeFile(path.join(root, 'objects', snapshotId.slice('sha256:'.length)), 'tampered', 'utf8')
+    await expect(ctx.researchEvidence.mirrorToReport(evidenceId)).rejects.toMatchObject({ code: 'SNAPSHOT_TAMPERED' })
+    expect(report.registered).not.toContain(evidenceId)
   })
 
   it('fails loud when no report service is attached', async () => {

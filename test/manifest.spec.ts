@@ -67,6 +67,17 @@ describe('evidenceStatusOf', () => {
     ).toBe('unchecked')
   })
 
+  it('keeps not_found as unchecked even when another check passed', () => {
+    expect(
+      evidenceStatusOf(
+        evidenceOf([
+          { checkId: 'c1', check: 'doi-exists', status: 'pass', detail: 'found' },
+          { checkId: 'c2', check: 'other', status: 'skipped', code: 'not_found', detail: 'no record' },
+        ]),
+      ),
+    ).toBe('unchecked')
+  })
+
   it('is ok for a passing check, warn for a warning, fail for a failure', () => {
     expect(evidenceStatusOf(evidenceOf([{ checkId: 'c', check: 'doi-exists', status: 'pass', detail: 'found' }]))).toBe('ok')
     expect(evidenceStatusOf(evidenceOf([{ checkId: 'c', check: 'metadata-match', status: 'warn', detail: 'year off' }]))).toBe('warn')

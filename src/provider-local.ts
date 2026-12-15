@@ -255,6 +255,12 @@ export class LocalResearchEvidenceService extends ResearchEvidenceService {
     for (const snapshotId of evidence.snapshotIds) {
       const view = await this.store.getSnapshot(snapshotId)
       if (view === undefined) continue
+      if (view.integrity !== 'ok') {
+        throw new RepStoreError(
+          'SNAPSHOT_TAMPERED',
+          `snapshot ${snapshotId} failed its integrity check (${view.integrity}); refusing to mirror it into the legacy ledger`,
+        )
+      }
       text = snapshotTextOf(view)
       if (text !== undefined) break
     }

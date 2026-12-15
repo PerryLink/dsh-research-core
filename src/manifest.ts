@@ -46,7 +46,9 @@ function usableChecks(value: unknown): CheckResult[] {
  * Derive the manifest status of one evidence item from its checks.
  *
  * A `not_found` outcome never yields `ok`: "we could not find it" is not
- * evidence that the source is fine.
+ * evidence that the source is fine. The precedence is fail > warn >
+ * not_found-skipped (unchecked) > pass (ok): one unresolved lookup keeps the
+ * whole evidence item honest even when another check passed.
  * @param evidence - the evidence item.
  * @returns its manifest status.
  */
