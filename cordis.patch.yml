@@ -7,7 +7,7 @@
 # This package ships no model-facing tools on purpose: it is the shared
 # protocol + service layer the 18 research plugins mount and consume.
 - insert:
-    - id: dsh-research-core
+    - id: perrylink-research-core
       name: '@perrylink/dsh-research-core'
       config:
         # Master switch. On by default; `false` mounts nothing at all.

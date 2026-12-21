@@ -1,7 +1,7 @@
 {
   "name": "@perrylink/dsh-research-core",
   "version": "0.1.18",
-  "description": "REP v1 — the shared Research Evidence Protocol for DeepSeek Harness research plugins: JSON Schema + TypeScript types for sources, snapshots, anchors, evidence, claims, checks, artifacts, audit events and sealed report manifests, plus a zero-dependency content-addressed evidence store, canonical hashing, SARIF export and an independent verifier CLI. No retrieval, no checks — the protocol and the store only.",
+  "description": "REP v1 — shared Research Evidence Protocol for DeepSeek Harness: JSON Schema and TS types for sources, snapshots, claims, checks, and sealed manifests, plus a zero-dep content-addressed store, SARIF export, and verifier CLI. Protocol and store only.",
   "author": "PerryLink contributors",
   "repository": {
     "type": "git",
@@ -62,8 +62,8 @@
     "sarif"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.9.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "packageManager": "pnpm@12.16.1",
   "peerDependencies": {
@@ -74,7 +74,7 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/schemastery": "3.20.1",
-    "@types/node": "^22.20.5",
+    "@types/node": "^24.0.0",
     "ajv": "^8.17.1",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
