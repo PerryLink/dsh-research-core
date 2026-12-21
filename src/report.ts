@@ -5,7 +5,7 @@
  * report a human reads. Every finding shows the locator, the reported value and
  * the recomputed/expected value so a reviewer can check it in under a minute.
  *
- * @module @perrylink/dsh-research-core/report
+ * @module dsh-research-core/report
  */
 
 import { evidenceStatusOf } from './manifest.ts'

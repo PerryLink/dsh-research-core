@@ -5,9 +5,9 @@
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: REP v1 के सीलबंद fixture पर dsh-rep-verify की रिपोर्ट — रिकॉर्ड rec-fixture-sealed, manifest सील फिर से गणना में OK, 1 snapshot फिर से हैश हुआ 0 छेड़छाड़, 1/1 उद्धरण शब्दशः पुनःस्थापित, 0 समस्याएँ और RESULT verified; नीचे REP v1 की नौ एंटिटी और ctx.researchEvidence के सोलह मेथड, और एक पट्टी जो कहती है not_found skipped है, कभी वर्डिक्ट नहीं">
 </picture>
 
-# @perrylink/dsh-research-core
+# dsh-research-core
 
-वर्तमान संस्करण `0.1.19`।
+वर्तमान संस्करण `0.1.20`।
 
 **REP v1 — DSH रिसर्च प्लगइन परिवार के लिए साझा Research Evidence Protocol।**
 
@@ -66,7 +66,7 @@ plugin output ──► REP record (.rep.json) ──► dsh-rep-verify ──�
 
 ```sh
 # npm channel
-dsh plugin --profile <name> add @perrylink/dsh-research-core
+dsh plugin --profile <name> add dsh-research-core
 
 # git channel (pin a commit)
 dsh plugin --profile <name> add github:PerryLink/dsh-research-core#<commit-sha>
@@ -84,10 +84,10 @@ dsh --profile <name> --dump-config | grep dsh-research-core
 अनइंस्टॉल:
 
 ```sh
-dsh plugin --profile <name> remove @perrylink/dsh-research-core
+dsh plugin --profile <name> remove dsh-research-core
 ```
 
-उपभोक्ताओं के लिए माउंट करना वैकल्पिक है: पैकेज सामान्य लाइब्रेरी की तरह भी काम करता है (`import { validateRep } from '@perrylink/dsh-research-core'`), इसलिए कोई प्लगइन सेवा माउंट होने पर निर्भर हुए बिना REP इस्तेमाल कर सकता है।
+उपभोक्ताओं के लिए माउंट करना वैकल्पिक है: पैकेज सामान्य लाइब्रेरी की तरह भी काम करता है (`import { validateRep } from 'dsh-research-core'`), इसलिए कोई प्लगइन सेवा माउंट होने पर निर्भर हुए बिना REP इस्तेमाल कर सकता है।
 
 ## प्रोटोकॉल (REP v1)
 
@@ -126,7 +126,7 @@ REP के सभी हैश कैनोनिकल JSON पर गणना
 import {
   buildManifest, sealManifest, validateRep, verifyManifestSeal,
   snapshotIdOf, canonicalJson, toSarif, renderRecordMarkdown,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 
 const snapshot = {
   snapshotId: snapshotIdOf(bytes),
@@ -251,7 +251,7 @@ RESULT     verified
 
 *एनिमेटेड: 2026-11-21 को `dsh-rep-verify` का असली आउटपुट — पहले `test/fixtures/valid-sealed.rep.json` अपने ही snapshot से बनी `objects/` डायरेक्टरी के विरुद्ध सत्यापित (सील फिर से गणना, बाइट्स फिर से हैश, उद्धृत एंकर पुनःस्थापित); फिर `test/fixtures/invalid-manifest-seal.rep.json`, यानी वही रिकॉर्ड जिसका शीर्षक सील के बाद बदला गया, जिसे वेरिफ़ायर अस्वीकार करता है। एग्ज़िट कोड: 0 सत्यापित, 1 विफल, 2 उपयोग/IO।*
 
-**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13, DSH 0.3.0-rc.1): इस पैकेज को अलग `DSH_HOME` में `dsh plugin --profile web add` से इंस्टॉल करके `dsh web` से चलाने के बाद का Plugins → Installed प्लगइन विवरण पृष्ठ — नाम Research Core (REP v1), संस्करण बैज v0.1.15, पैकेज id @perrylink/dsh-research-core, विवरण, सक्रिय करने का टॉगल और कंपोनेंट स्थिति `1 total · 1 running`।
+**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13, DSH 0.3.0-rc.1): इस पैकेज को अलग `DSH_HOME` में `dsh plugin --profile web add` से इंस्टॉल करके `dsh web` से चलाने के बाद का Plugins → Installed प्लगइन विवरण पृष्ठ — नाम Research Core (REP v1), संस्करण बैज v0.1.15, पैकेज id dsh-research-core, विवरण, सक्रिय करने का टॉगल और कंपोनेंट स्थिति `1 total · 1 running`।
 
 ![dsh-research-core का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम Research Core (REP v1), संस्करण बैज v0.1.15 और कंपोनेंट स्थिति 1 total · 1 running दिखती है](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
 

@@ -5,9 +5,9 @@
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-zh-light.webp" width="100%" alt="dsh-research-core 配图：REP v1 已密封 fixture 的 dsh-rep-verify 报告 —— 记录 rec-fixture-sealed，manifest 密封重算通过、1 个快照重算哈希 0 篡改、1/1 引用原文回定位一致、0 个问题，RESULT verified；下方是 REP v1 的九类实体与 ctx.researchEvidence 的十六个方法，底部写着 not_found 只记 skipped、绝不当结论">
 </picture>
 
-# @perrylink/dsh-research-core
+# dsh-research-core
 
-当前版本 `0.1.19`。
+当前版本 `0.1.20`。
 
 **REP v1 —— DSH 科研插件家族的共享证据协议。**
 
@@ -65,14 +65,14 @@
 ## 安装
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core          # npm
+dsh plugin --profile <name> add dsh-research-core          # npm
 dsh plugin --profile <name> add github:PerryLink/dsh-research-core#<sha>  # git
 dsh plugin --profile <name> add file:/绝对路径/dsh-research-core      # 本地
 dsh --profile <name> --dump-config | grep dsh-research-core           # 确认挂载
-dsh plugin --profile <name> remove @perrylink/dsh-research-core       # 卸载
+dsh plugin --profile <name> remove dsh-research-core       # 卸载
 ```
 
-作为库直接用也可以：`import { validateRep } from '@perrylink/dsh-research-core'` —— 服务没挂载时插件仍可用 REP 协议。
+作为库直接用也可以：`import { validateRep } from 'dsh-research-core'` —— 服务没挂载时插件仍可用 REP 协议。
 
 ## 协议要点（REP v1）
 
@@ -111,7 +111,7 @@ dsh plugin --profile <name> remove @perrylink/dsh-research-core       # 卸载
 import {
   buildManifest, sealManifest, validateRep, verifyManifestSeal,
   snapshotIdOf, canonicalJson, toSarif, renderRecordMarkdown,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 
 const snapshot = {
   snapshotId: snapshotIdOf(bytes),
@@ -235,7 +235,7 @@ RESULT     verified
 
 *动图是 2026-11-21 真实运行的 `dsh-rep-verify` 输出 —— 先用由该记录自身快照生成的 `objects/` 目录校验 `test/fixtures/valid-sealed.rep.json`（重算密封、重算字节哈希、回定位被引用锚点）；再校验 `test/fixtures/invalid-manifest-seal.rep.json`，也就是同一份记录在密封后被改了标题，校验器直接拒绝。退出码：0 通过、1 失败、2 用法/IO 错误。*
 
-**真实 DSH Web UI 截图**（2026-12-13，DSH 0.3.0-rc.1）：在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包、再以 `dsh web` 启动后拍下的 Plugins → Installed 插件详情页 —— 名称 Research Core (REP v1)、版本徽章 v0.1.15、包 id @perrylink/dsh-research-core、描述、启用开关，以及真实的组件状态 `1 total · 1 running`。
+**真实 DSH Web UI 截图**（2026-12-13，DSH 0.3.0-rc.1）：在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包、再以 `dsh web` 启动后拍下的 Plugins → Installed 插件详情页 —— 名称 Research Core (REP v1)、版本徽章 v0.1.15、包 id dsh-research-core、描述、启用开关，以及真实的组件状态 `1 total · 1 running`。
 
 ![dsh-research-core 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Research Core (REP v1)、版本徽章 v0.1.15 与组件状态 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
 

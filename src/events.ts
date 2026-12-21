@@ -6,7 +6,7 @@
  * is the emitting plugin's job (each plugin already injects `session`); core
  * only freezes the names and payload shapes so third parties can subscribe.
  *
- * @module @perrylink/dsh-research-core/events
+ * @module dsh-research-core/events
  */
 
 import type { HashRef, IsoTimestamp, RepId, Verdict } from './types.ts'

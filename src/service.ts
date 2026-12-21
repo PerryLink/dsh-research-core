@@ -10,7 +10,7 @@
  * that plugin IS mounted, {@link ResearchEvidenceService.attachReport} lets a
  * plugin read/import its evidence without either package importing the other.
  *
- * @module @perrylink/dsh-research-core/service
+ * @module dsh-research-core/service
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
@@ -92,7 +92,7 @@ export interface ReportServiceLike {
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
-    /** The REP evidence service (`@perrylink/dsh-research-core`), when mounted. */
+    /** The REP evidence service (`dsh-research-core`), when mounted. */
     researchEvidence: ResearchEvidenceService
   }
 }

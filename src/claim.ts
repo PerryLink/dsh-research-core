@@ -14,7 +14,7 @@
  *   (a number may be computed, not quoted — calling it false would overclaim)
  * - every checkable literal found              → `verified`
  *
- * @module @perrylink/dsh-research-core/claim
+ * @module dsh-research-core/claim
  */
 
 import { stableId } from './hash.ts'

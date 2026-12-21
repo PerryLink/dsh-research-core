@@ -5,9 +5,9 @@
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: el informe de dsh-rep-verify para el fixture sellado de REP v1 — registro rec-fixture-sealed, el sello del manifest recompuesto OK, 1 snapshot rehasheado 0 alterado, 1/1 citas reubicadas literalmente, 0 incidencias y RESULT verified; debajo las nueve entidades de REP v1 y los dieciséis métodos de ctx.researchEvidence, y una franja que dice que not_found es skipped, nunca un veredicto">
 </picture>
 
-# @perrylink/dsh-research-core
+# dsh-research-core
 
-Versión actual `0.1.19`.
+Versión actual `0.1.20`.
 
 **REP v1 — el protocolo compartido de evidencia de investigación (Research Evidence Protocol) para la familia de plugins de investigación de DSH.**
 
@@ -66,7 +66,7 @@ plugin output ──► REP record (.rep.json) ──► dsh-rep-verify ──�
 
 ```sh
 # npm channel
-dsh plugin --profile <name> add @perrylink/dsh-research-core
+dsh plugin --profile <name> add dsh-research-core
 
 # git channel (pin a commit)
 dsh plugin --profile <name> add github:PerryLink/dsh-research-core#<commit-sha>
@@ -84,10 +84,10 @@ dsh --profile <name> --dump-config | grep dsh-research-core
 Desinstalar:
 
 ```sh
-dsh plugin --profile <name> remove @perrylink/dsh-research-core
+dsh plugin --profile <name> remove dsh-research-core
 ```
 
-Montar el servicio es opcional para los consumidores: el paquete también funciona como biblioteca normal (`import { validateRep } from '@perrylink/dsh-research-core'`), así que un plugin puede usar REP sin depender de que el servicio esté montado.
+Montar el servicio es opcional para los consumidores: el paquete también funciona como biblioteca normal (`import { validateRep } from 'dsh-research-core'`), así que un plugin puede usar REP sin depender de que el servicio esté montado.
 
 ## El protocolo (REP v1)
 
@@ -126,7 +126,7 @@ Todos los hashes de REP se calculan sobre JSON canónico: claves de objeto orden
 import {
   buildManifest, sealManifest, validateRep, verifyManifestSeal,
   snapshotIdOf, canonicalJson, toSarif, renderRecordMarkdown,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 
 const snapshot = {
   snapshotId: snapshotIdOf(bytes),
@@ -251,7 +251,7 @@ Cada diario es de solo adición. Una línea corrupta falla de forma ruidosa con 
 
 *Animado: la salida real de `dsh-rep-verify` el 2026-11-21 — primero `test/fixtures/valid-sealed.rep.json` verificado contra un directorio `objects/` construido a partir de su propio snapshot (el sello se recompone, los bytes se rehashean y el ancla citada se reubica); después `test/fixtures/invalid-manifest-seal.rep.json`, el mismo registro con su título editado tras el sellado, que el verificador rechaza. Códigos de salida: 0 verificado, 1 fallido, 2 uso/IO.*
 
-**Captura real de la interfaz web de DSH** (2026-12-13, DSH 0.3.0-rc.1): la página de detalle del plugin en Plugins → Installed tras instalar este paquete en un `DSH_HOME` aislado con `dsh plugin --profile web add` y servirlo con `dsh web` — el nombre Research Core (REP v1), la insignia v0.1.15, el id de paquete @perrylink/dsh-research-core, la descripción, el interruptor de activación y el estado de los componentes `1 total · 1 running`.
+**Captura real de la interfaz web de DSH** (2026-12-13, DSH 0.3.0-rc.1): la página de detalle del plugin en Plugins → Installed tras instalar este paquete en un `DSH_HOME` aislado con `dsh plugin --profile web add` y servirlo con `dsh web` — el nombre Research Core (REP v1), la insignia v0.1.15, el id de paquete dsh-research-core, la descripción, el interruptor de activación y el estado de los componentes `1 total · 1 running`.
 
 ![dsh-research-core captura real de la interfaz web de DSH: la página de detalle del plugin en Plugins → Installed con el nombre Research Core (REP v1), la insignia v0.1.15 y el estado de los componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
 

@@ -15,7 +15,7 @@
  * tampered file is detected instead of trusted. Journals are append-only; a
  * corrupt journal line fails loud instead of being skipped.
  *
- * @module @perrylink/dsh-research-core/store
+ * @module dsh-research-core/store
  */
 
 import { appendFile, mkdir, open, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises'

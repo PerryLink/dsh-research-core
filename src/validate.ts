@@ -9,7 +9,7 @@
  * Every issue carries a stable `code` so CI gates and downstream plugins can
  * depend on it.
  *
- * @module @perrylink/dsh-research-core/validate
+ * @module dsh-research-core/validate
  */
 
 import { verifyAuditChain } from './audit.ts'

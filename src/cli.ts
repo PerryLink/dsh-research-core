@@ -7,7 +7,7 @@
  *
  * Exit codes: 0 = verified, 1 = verification failed, 2 = usage / IO error.
  *
- * @module @perrylink/dsh-research-core/cli
+ * @module dsh-research-core/cli
  */
 
 import { readFile } from 'node:fs/promises'

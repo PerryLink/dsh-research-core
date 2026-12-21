@@ -6,7 +6,7 @@
  * it, so a changed verdict, claim text hash or evidence binding is detectable
  * without trusting the producer.
  *
- * @module @perrylink/dsh-research-core/manifest
+ * @module dsh-research-core/manifest
  */
 
 import { sha256Hex, sha256Json, stableId } from './hash.ts'

@@ -1,11 +1,11 @@
 /**
- * Config schema and resolution for `@perrylink/dsh-research-core`.
+ * Config schema and resolution for `dsh-research-core`.
  *
  * Every tunable is a validated {@link Config} field changeable from
  * cordis.yml; {@link resolveConfig} validates the bounds so a misconfigured
  * profile fails loud at mount instead of silently writing somewhere unexpected.
  *
- * @module @perrylink/dsh-research-core/config
+ * @module dsh-research-core/config
  */
 
 import path from 'node:path'

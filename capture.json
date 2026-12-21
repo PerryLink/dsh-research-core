@@ -24,7 +24,7 @@
     "url": "http://127.0.0.1:3533/?token=<redacted>",
     "selector_path": [
       "button.CHBlSW_panelRow (text \"Plugins\")",
-      "[data-plugin-package=\"@perrylink/dsh-research-core\"]",
+      "[data-plugin-package=\"dsh-research-core\"]",
       "detail page scroll container (overflow-y: auto, width > 600) scrolled to 70px ; [class*=\"sectionHead\"] [class*=\"sectionCount\"]"
     ],
     "screenshot": "docs/assets/dsh-research-core-plugins-card-2026-12-13.png",

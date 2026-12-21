@@ -5,9 +5,9 @@
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-hero-en-light.webp" width="100%" alt="dsh-research-core: the dsh-rep-verify report for the sealed REP v1 fixture — record rec-fixture-sealed, the manifest seal recomputed OK, 1 snapshot re-hashed 0 tampered, 1/1 quotes re-located verbatim, 0 issues and RESULT verified; below REP v1's nine entities and the sixteen ctx.researchEvidence methods, and a strip saying not_found is skipped, never a verdict">
 </picture>
 
-# @perrylink/dsh-research-core
+# dsh-research-core
 
-Current version `0.1.19`.
+Current version `0.1.20`.
 
 **REP v1 — the shared Research Evidence Protocol for the DSH research plugin family.**
 
@@ -66,7 +66,7 @@ plugin output ──► REP record (.rep.json) ──► dsh-rep-verify ──�
 
 ```sh
 # npm channel
-dsh plugin --profile <name> add @perrylink/dsh-research-core
+dsh plugin --profile <name> add dsh-research-core
 
 # git channel (pin a commit)
 dsh plugin --profile <name> add github:PerryLink/dsh-research-core#<commit-sha>
@@ -84,10 +84,10 @@ dsh --profile <name> --dump-config | grep dsh-research-core
 Uninstall:
 
 ```sh
-dsh plugin --profile <name> remove @perrylink/dsh-research-core
+dsh plugin --profile <name> remove dsh-research-core
 ```
 
-Mounting is optional for consumers: the package also works as a plain library (`import { validateRep } from '@perrylink/dsh-research-core'`), so a plugin can use REP without depending on the service being mounted.
+Mounting is optional for consumers: the package also works as a plain library (`import { validateRep } from 'dsh-research-core'`), so a plugin can use REP without depending on the service being mounted.
 
 ## The protocol (REP v1)
 
@@ -126,7 +126,7 @@ All REP hashes are computed over canonical JSON: object keys sorted by UTF-16 co
 import {
   buildManifest, sealManifest, validateRep, verifyManifestSeal,
   snapshotIdOf, canonicalJson, toSarif, renderRecordMarkdown,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 
 const snapshot = {
   snapshotId: snapshotIdOf(bytes),
@@ -253,7 +253,7 @@ Every journal is append-only. A corrupt journal line fails loud with file and li
 
 *Animated: the real `dsh-rep-verify` output on 2026-11-21 — first `test/fixtures/valid-sealed.rep.json` verified against an `objects/` directory built from its own snapshot (the seal is recomputed, the bytes re-hashed, the quoted anchor re-located); then `test/fixtures/invalid-manifest-seal.rep.json`, the same record with its title edited after sealing, which the verifier refuses. Exit codes: 0 verified, 1 failed, 2 usage/IO.*
 
-**Real DSH Web UI screenshot** (2026-12-13, DSH 0.3.0-rc.1): the Plugins → Installed detail page after installing this package into an isolated `DSH_HOME` with `dsh plugin --profile web add` and serving it with `dsh web` — the name Research Core (REP v1), the v0.1.15 badge, the package id @perrylink/dsh-research-core, the description, the enable toggle and the Components status `1 total · 1 running`.
+**Real DSH Web UI screenshot** (2026-12-13, DSH 0.3.0-rc.1): the Plugins → Installed detail page after installing this package into an isolated `DSH_HOME` with `dsh plugin --profile web add` and serving it with `dsh web` — the name Research Core (REP v1), the v0.1.15 badge, the package id dsh-research-core, the description, the enable toggle and the Components status `1 total · 1 running`.
 
 ![dsh-research-core real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name Research Core (REP v1), the v0.1.15 badge and the component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-research-core/main/docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
 

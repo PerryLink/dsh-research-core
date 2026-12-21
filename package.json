@@ -1,6 +1,6 @@
 {
-  "name": "@perrylink/dsh-research-core",
-  "version": "0.1.19",
+  "name": "dsh-research-core",
+  "version": "0.1.20",
   "description": "REP v1 — shared Research Evidence Protocol for DeepSeek Harness: JSON Schema and TS types for sources, snapshots, claims, checks, and sealed manifests, plus a zero-dep content-addressed store, SARIF export, and verifier CLI. Protocol and store only.",
   "author": "PerryLink contributors",
   "repository": {

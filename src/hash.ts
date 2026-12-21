@@ -5,7 +5,7 @@
  * (Uint8Array) — never over a re-serialized object. `stableId` derives ids from
  * canonical JSON so the same inputs always produce the same id.
  *
- * @module @perrylink/dsh-research-core/hash
+ * @module dsh-research-core/hash
  */
 
 import { createHash } from 'node:crypto'

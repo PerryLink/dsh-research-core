@@ -7,7 +7,7 @@
  * This is the byte sequence every REP hash is computed over, so it must stay
  * stable forever for a given value.
  *
- * @module @perrylink/dsh-research-core/canonical
+ * @module dsh-research-core/canonical
  */
 
 /** Thrown when a value cannot be canonicalized (cycle, non-finite number, lone surrogate…). */

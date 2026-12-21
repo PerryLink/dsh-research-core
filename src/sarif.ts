@@ -6,7 +6,7 @@
  * point at the content-addressed snapshot (`rep://sha256/<hex>`); the precise
  * in-document locator travels as a `logicalLocation` and in `properties`.
  *
- * @module @perrylink/dsh-research-core/sarif
+ * @module dsh-research-core/sarif
  */
 
 import type { Anchor, CheckResult, Claim, Evidence, ResearchRecord } from './types.ts'
@@ -215,7 +215,7 @@ export function toSarif(record: ResearchRecord | { readonly evidence: readonly E
       {
         tool: {
           driver: {
-            name: '@perrylink/dsh-research-core',
+            name: 'dsh-research-core',
             version: options.version ?? '0.0.0',
             ...(options.informationUri === undefined ? {} : { informationUri: options.informationUri }),
             ...(rules.length === 0 ? {} : { rules }),
@@ -250,7 +250,7 @@ export function validationToSarif(issues: readonly ValidationIssue[], options: S
       {
         tool: {
           driver: {
-            name: '@perrylink/dsh-research-core',
+            name: 'dsh-research-core',
             version: options.version ?? '0.0.0',
             ...(options.informationUri === undefined ? {} : { informationUri: options.informationUri }),
           },

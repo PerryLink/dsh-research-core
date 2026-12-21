@@ -4,7 +4,7 @@
  * logic is importable by tests and the bin always runs (a `import.meta.url`
  * main-guard breaks under `node_modules/.bin` symlinks).
  *
- * @module @perrylink/dsh-research-core/bin
+ * @module dsh-research-core/bin
  */
 
 import { runCli } from './cli.ts'

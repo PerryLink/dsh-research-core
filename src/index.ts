@@ -1,5 +1,5 @@
 /**
- * `@perrylink/dsh-research-core` — REP v1, the shared Research Evidence
+ * `dsh-research-core` — REP v1, the shared Research Evidence
  * Protocol for the DSH research plugin family.
  *
  * The package is two things in one artifact:
@@ -16,7 +16,7 @@
  * `exports.default ?? exports`, and a stray default would discard
  * `name`/`apply`).
  *
- * @module @perrylink/dsh-research-core
+ * @module dsh-research-core
  */
 
 import type { Context } from '@deepseek-ai/cordis'

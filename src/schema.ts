@@ -5,7 +5,7 @@
  * resolves identically from `src/` during tests and from `lib/` after a build.
  * It is read lazily: importing this package never touches the filesystem.
  *
- * @module @perrylink/dsh-research-core/schema
+ * @module dsh-research-core/schema
  */
 
 import { readFileSync } from 'node:fs'

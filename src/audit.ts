@@ -6,7 +6,7 @@
  * {@link verifyAuditChain}. The chain is append-only: callers never rewrite a
  * stored event.
  *
- * @module @perrylink/dsh-research-core/audit
+ * @module dsh-research-core/audit
  */
 
 import { sha256Json, stableId } from './hash.ts'

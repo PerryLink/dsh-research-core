@@ -7,7 +7,7 @@
  * A mismatch is a hard failure: the verifier never "repairs" a hash to make a
  * report pass.
  *
- * @module @perrylink/dsh-research-core/verify
+ * @module dsh-research-core/verify
  */
 
 import { readFile } from 'node:fs/promises'

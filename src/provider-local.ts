@@ -7,7 +7,7 @@
  * then import legacy evidence into REP (or mirror REP evidence back). Neither
  * package imports the other.
  *
- * @module @perrylink/dsh-research-core/provider-local
+ * @module dsh-research-core/provider-local
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -228,7 +228,7 @@ export class LocalResearchEvidenceService extends ResearchEvidenceService {
       snapshotIds: [captured.snapshot.snapshotId],
       anchors: [{ snapshotId: captured.snapshot.snapshotId, kind: 'record', value: 'field:content' }],
       provenance: {
-        plugin: '@perrylink/dsh-research-core',
+        plugin: 'dsh-research-core',
         version: VERSION,
         method: `import of dsh-research-report evidence ${evidenceId}`,
         retrievedAt: this.store.iso(),

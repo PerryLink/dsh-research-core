@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.20] - 2026-12-21
+
+- Package renamed from `@perrylink/dsh-research-core` to bare `dsh-research-core`; the old scoped name is deprecated. Repository name is unchanged.
+
 ## [0.1.19] - 2026-12-21
 
 - Maintenance release: sync the latest repository state, metadata and documentation.

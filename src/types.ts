@@ -6,7 +6,7 @@
  * optionality are kept 1:1 with the schema — a change here MUST be accompanied
  * by the same change in the schema file and a `schemaVersion` bump.
  *
- * @module @perrylink/dsh-research-core/types
+ * @module dsh-research-core/types
  */
 
 /** The protocol version. A breaking change requires a new version + migration. */
