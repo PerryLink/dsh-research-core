@@ -7,7 +7,7 @@
 
 # @perrylink/dsh-research-core
 
-当前版本 `0.1.18`。
+当前版本 `0.1.19`。
 
 **REP v1 —— DSH 科研插件家族的共享证据协议。**
 

@@ -7,7 +7,7 @@
 
 # @perrylink/dsh-research-core
 
-वर्तमान संस्करण `0.1.18`।
+वर्तमान संस्करण `0.1.19`।
 
 **REP v1 — DSH रिसर्च प्लगइन परिवार के लिए साझा Research Evidence Protocol।**
 
