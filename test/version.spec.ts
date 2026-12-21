@@ -37,9 +37,8 @@ describe('package contract', () => {
     const pkg = await readJson(path.join(here, '..', 'package.json'))
     const engines = pkg['engines'] as Record<string, string>
     const peers = pkg['peerDependencies'] as Record<string, string>
-    expect(engines['dsh']).toContain('>=0.2.1-0 <0.4.0-0')
-    expect(engines['dsh']).toContain('>=0.2.2-0 <0.4.0-0')
-    expect(engines['node']).toBe('^22.19.0 || >=24.9.0')
+    expect(engines['dsh']).toBe('>=0.3.0-rc.4 <0.4.0-0')
+    expect(engines['node']).toBe('>=24.9.0 <25')
     expect(peers['@deepseek-ai/cordis']).toBeDefined()
     expect(peers['@deepseek-ai/schemastery']).toBeDefined()
     expect(pkg['dependencies']).toEqual({})
