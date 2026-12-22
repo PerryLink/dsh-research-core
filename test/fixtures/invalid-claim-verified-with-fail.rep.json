@@ -4,7 +4,7 @@
   "createdAt": "2026-01-15T10:00:00.000Z",
   "generator": {
     "name": "dsh-research-core fixture builder",
-    "version": "0.1.20"
+    "version": "0.1.21"
   },
   "snapshots": [
     {
@@ -59,7 +59,7 @@
       ],
       "provenance": {
         "plugin": "dsh-research-core",
-        "version": "0.1.20",
+        "version": "0.1.21",
         "method": "fixture build (text/plain snapshot of a synthetic article)",
         "retrievedAt": "2026-01-15T10:00:00.000Z"
       },
@@ -359,7 +359,7 @@
     "topic": "fixture-sealed",
     "generator": {
       "name": "dsh-research-core fixture builder",
-      "version": "0.1.20"
+      "version": "0.1.21"
     },
     "recordFile": "rec-fixture-sealed.rep.json",
     "evidence": [
@@ -422,7 +422,7 @@
     },
     "integrity": {
       "algorithm": "sha256",
-      "manifestHash": "345e5e05daad68a5198f000b8150b9ebb46fd1dd41acb11084ddba7d25339872",
+      "manifestHash": "dca3066c319f6fd8a56703a2e7f0ee259019358f3c771c1dc92bd9c64283ed47",
       "sealedAt": "2026-01-15T10:00:00.000Z"
     }
   }
