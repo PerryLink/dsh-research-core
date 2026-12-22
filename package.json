@@ -37,6 +37,7 @@
     "README-zh.md",
     "LICENSE",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",

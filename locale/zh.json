@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "科研证据协议（REP v1）",
-    "description": "REP v1——DSH 科研插件家族的共享证据协议。一套协议、一个存储、一个校验器：每个科研插件说同一种证据语言，任何人 30 秒内可复算它声称的结论。"
+    "description": "REP v1——DSH 科研插件家族的共享证据协议。一套协议、一个存储、一个校验器：每个科研插件说同一种证据语言，任何人 30 秒内可复算它声称的结论。",
+    "detail": "定义 REP v1 JSON Schema 与 TypeScript 九大实体类型，提供 SHA-256 内容寻址存储、规范化 JSON 封印、哈希链审计日志、SARIF 2.1.0 导出、ctx.researchEvidence 本地服务与 dsh-rep-verify 独立校验 CLI。"
   }
 }

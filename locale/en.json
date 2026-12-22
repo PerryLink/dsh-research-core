@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Research Core (REP v1)",
-    "description": "REP v1 — the shared Research Evidence Protocol for the DSH research plugin family."
+    "description": "REP v1 — the shared Research Evidence Protocol for the DSH research plugin family.",
+    "detail": "Defines the REP v1 JSON Schema and TypeScript entities, deterministic SHA-256 content-addressed store, canonical manifest sealing, hash-chained audit logs, SARIF 2.1.0 export, optional ctx.researchEvidence service, and the standalone dsh-rep-verify CLI."
   }
 }
