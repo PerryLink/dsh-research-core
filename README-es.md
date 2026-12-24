@@ -68,7 +68,7 @@ El complemento funciona de inmediato sin configuración obligatoria. Las rutas o
 ## Compatibilidad
 
 <!-- automd:compat -->
-DeepSeek Harness `>= 0.3.0-rc.1` · Node.js `^22.19.0 || >=24.9.0` · OS: Windows / macOS / Linux · License: Apache-2.0
+DeepSeek Harness `>= 0.3.0-rc.4 < 0.4.0-0 || >= 0.4.0-alpha.1 < 0.5.0-0` · Node.js `^22.19.0 || >=24.9.0` · OS: Windows / macOS / Linux · License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
