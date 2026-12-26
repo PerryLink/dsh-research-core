@@ -32,6 +32,8 @@ Once mounted, sibling research plugins automatically detect the `ctx.researchEvi
 npx dsh-rep-verify path/to/record.rep.json
 ```
 
+> **Foundation service note**: `dsh-research-core` **registers zero standalone chat tools** on its own — pair it with sibling research plugins (such as `dsh-cite-verify`, `dsh-statcheck`, `dsh-claim-verify`, or `dsh-grant-cn`) to run checks in chat.
+
 ## Core Capabilities
 
 - **REP v1 Schema & Types**: Defines JSON Schema and TypeScript types for 9 core entities — `SourceRef`, `Snapshot`, `Anchor`, `Evidence`, `Claim`, `CheckResult`, `Artifact`, `AuditEvent`, and `ReportManifest` — bundled into a portable `.rep.json` `ResearchRecord`.
