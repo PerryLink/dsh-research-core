@@ -38,7 +38,7 @@ describe('package contract', () => {
     const engines = pkg['engines'] as Record<string, string>
     const peers = pkg['peerDependencies'] as Record<string, string>
     expect(engines['dsh']).toBe('>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0')
-    expect(engines['node']).toBe('>=24.9.0 <25')
+    expect(engines['node']).toBe('>=24.9.0 <25 || >=26.13.1')
     expect(peers['@deepseek-ai/cordis']).toBeDefined()
     expect(peers['@deepseek-ai/schemastery']).toBeDefined()
     expect(pkg['dependencies']).toEqual({})
