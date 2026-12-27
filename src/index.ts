@@ -172,6 +172,7 @@ export { LocalResearchEvidenceService } from './provider-local.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: Config): void {
+  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('research-core')
   if (!resolved.enabled) {
@@ -183,6 +184,16 @@ export function apply(ctx: Context, config: Config): void {
   if (report !== undefined) {
     service.attachReport(report)
     logger.info('bridged to ctx.researchReport (legacy evidence can be imported / mirrored)')
+  }
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['researchReport'], (scope) => {
+      const bound = scope.get('researchReport') as ReportServiceLike | undefined
+      if (bound === undefined) return
+      service.attachReport(bound)
+      scope.effect(() => () => {
+        service.attachReport(undefined)
+      }, 'research-core: researchReport bridge')
+    })
   }
   logger.info(`REP store ready at ${resolved.root} (REP v1, schema frozen)`)
 }

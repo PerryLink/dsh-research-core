@@ -27,7 +27,7 @@ describe('package contract', () => {
   it('declares the bundle patch the Loader reads', async () => {
     const pkg = await readJson(path.join(here, '..', 'package.json'))
     expect(pkg['type']).toBe('module')
-    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
+    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' }, capabilities: ['tools:register'] })
     expect(Array.isArray(pkg['files'])).toBe(true)
     expect(pkg['files']).toContain('schema')
     expect(pkg['files']).toContain('cordis.patch.yml')
