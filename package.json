@@ -86,7 +86,8 @@
     "@types/node": "^24.0.0",
     "ajv": "^8.17.1",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^3.2.0",
+    "@perrylink/dsh-core": "^0.1.0"
   },
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run build && node lib/bin.js --version && pnpm run verify:package",
