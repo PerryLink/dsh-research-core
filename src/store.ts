@@ -295,12 +295,12 @@ export class EvidenceStore {
 
   /** Cross-instance write lock backed by an exclusively-created lock file. */
   async #acquireFileLock(): Promise<() => Promise<void>> {
-    await mkdir(this.root, { recursive: true })
+    await mkdir(this.root, { recursive: true, mode: 0o700 })
     const lockPath = path.join(this.root, '.write.lock')
     const deadline = Date.now() + 5_000
     for (;;) {
       try {
-        const handle = await open(lockPath, 'wx')
+        const handle = await open(lockPath, 'wx', 0o600)
         await handle.writeFile(JSON.stringify({ pid: process.pid, at: new Date().toISOString() }))
         await handle.close()
         return async () => {
@@ -419,7 +419,7 @@ export class EvidenceStore {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
     }
     const temporary = path.join(this.objectsDir, `.${hashRefHex(snapshotId)}.tmp-${process.pid}-${randomBytes(4).toString('hex')}`)
-    await writeFile(temporary, bytes)
+    await writeFile(temporary, bytes, { mode: 0o600 })
     await rename(temporary, target)
   }
 
@@ -892,7 +892,7 @@ export class EvidenceStore {
       }
       const text = `${JSON.stringify(record, null, 2)}\n`
       const recordHash = sha256Hex(text)
-      await writeFile(recordPath, text, 'utf8')
+      await writeFile(recordPath, text, { encoding: 'utf8', mode: 0o600 })
       await this.#audit('report.sealed', {
         recordId,
         manifestId: manifest.manifestId,

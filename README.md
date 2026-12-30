@@ -4,9 +4,7 @@
 
 **REP v1 — the shared Research Evidence Protocol, content-addressed store, and verifier for the DeepSeek Harness research plugin family.**
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
-
-[简体中文](README-zh.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 ![dsh-research-core plugin card in DeepSeek Harness Web UI](docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
 
@@ -15,9 +13,9 @@
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Verify Exported Records
 
-> 使用 dsh-research-core 对当前工作区执行一次快速检查并输出结构化摘要。
+> `dsh-research-core` provides the shared `ctx.researchEvidence` service (zero standalone chat tools). Pair it with sibling research plugins or verify an exported `.rep.json` offline with `npx dsh-rep-verify path/to/record.rep.json`.
 
 ## Overview
 
@@ -81,8 +79,8 @@ The plugin works out of the box with zero required configuration. Optional store
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>= 0.3.0-rc.4 < 0.4.0-0 || >= 0.4.0-rc.1 < 0.5.0-0` · Node.js `^22.19.0 || >=24.9.0` · OS: Windows / macOS / Linux · License: Apache-2.0
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+<!-- /automd:compat -->
 
 ## Extensions & Advanced Usage
 
@@ -112,6 +110,7 @@ pnpm build
 Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliated with DeepSeek.
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
 
 ### 从 DSH Desktop 市场安装
 

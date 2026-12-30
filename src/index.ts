@@ -172,7 +172,8 @@ export { LocalResearchEvidenceService } from './provider-local.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: Config): void {
-  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('research-core')
   if (!resolved.enabled) {
@@ -187,6 +188,8 @@ export function apply(ctx: Context, config: Config): void {
   }
   if (typeof ctx.inject === 'function') {
     ctx.inject(['researchReport'], (scope) => {
+      const scopeFiber = (scope as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+      if (scopeFiber?.isDisposed || scopeFiber?.signal?.aborted) return
       const bound = scope.get('researchReport') as ReportServiceLike | undefined
       if (bound === undefined) return
       service.attachReport(bound)
