@@ -24,6 +24,7 @@ import { resolveConfig } from './config.ts'
 import type { Config } from './config.ts'
 import { LocalResearchEvidenceService } from './provider-local.ts'
 import type { ReportServiceLike } from './service.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'research-core'
@@ -172,8 +173,7 @@ export { LocalResearchEvidenceService } from './provider-local.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: Config): void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('research-core')
   if (!resolved.enabled) {
