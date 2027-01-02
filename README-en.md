@@ -1,66 +1,101 @@
 # dsh-research-core
 
-[![npm version](https://img.shields.io/npm/v/dsh-research-core?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-research-core)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-research-core?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-research-core?ref=badge)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**REP v1 — the shared Research Evidence Protocol, content-addressed store, and verifier for the DeepSeek Harness research plugin family.**
 
-**REP v1 — shared Research Evidence Protocol for DeepSeek Harness: JSON Schema and TS types for sources, snapshots, claims, checks, and sealed manifests, plus a zero-dep content-addressed store, SARIF export, and verifier CLI. Protocol and store only.**
+![dsh-research-core plugin card in DeepSeek Harness Web UI](docs/assets/dsh-research-core-plugins-card-2026-12-13.png)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+### Verify Exported Records
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+> `dsh-research-core` provides the shared `ctx.researchEvidence` service (zero standalone chat tools). Pair it with sibling research plugins or verify an exported `.rep.json` offline with `npx dsh-rep-verify path/to/record.rep.json`.
+
+## Overview
+
+`dsh-research-core` is the shared foundation under the DeepSeek Harness research plugin family. It defines **REP v1** (Research Evidence Protocol), provides a SHA-256 content-addressed evidence store, and ships a standalone `dsh-rep-verify` CLI so any research output can be independently recomputed and audited.
+
+By giving every verification, citation, statistical, and systematic-review plugin the same evidence schema and tamper-evident seal, it turns multi-plugin research workflows into a single verifiable audit trail.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+Install the package into your DeepSeek Harness profile:
 
 ```bash
 dsh plugin --profile <name> add dsh-research-core
 ```
 
-2. Verify the plugin is mounted:
+Once mounted, sibling research plugins automatically detect the `ctx.researchEvidence` service and write evidence, snapshots, and audit events into the shared `.research-rep` store. To verify any exported `.rep.json` record offline:
 
 ```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-research-core'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-research-core' -Context 0,4
+npx dsh-rep-verify path/to/record.rep.json
 ```
 
-3. Uninstall anytime:
+> **Foundation service note**: `dsh-research-core` **registers zero standalone chat tools** on its own — pair it with sibling research plugins (such as `dsh-cite-verify`, `dsh-statcheck`, `dsh-claim-verify`, or `dsh-grant-cn`) to run checks in chat.
 
-```bash
-dsh plugin --profile <name> remove dsh-research-core
-```
+## Core Capabilities
 
-### Try this first after install
+- **REP v1 Schema & Types**: Defines JSON Schema and TypeScript types for 9 core entities — `SourceRef`, `Snapshot`, `Anchor`, `Evidence`, `Claim`, `CheckResult`, `Artifact`, `AuditEvent`, and `ReportManifest` — bundled into a portable `.rep.json` `ResearchRecord`.
+- **Content-Addressed Snapshot Store**: Stores source responses and artifacts by SHA-256 digest under `objects/<sha256>` so every quote or metadata check points to immutable bytes.
+- **Canonical Manifest Seal & Audit Chain**: Computes a canonical JSON seal over the record manifest and maintains hash-chained audit events so tampering is immediately detectable.
+- **SARIF 2.1.0 Export**: Serializes verification findings into standard SARIF 2.1.0 reports for CI pipelines and code-scanning viewers.
+- **Standalone Offline Verifier**: Includes the `dsh-rep-verify` CLI to re-hash snapshots, re-locate verbatim quotes, and recompute manifest seals without running the host.
 
-> Use dsh-research-core to run a quick dry-run check on my current workspace and summarize the results.
+## How It Works
 
-### Install from DSH Desktop Marketplace
+![dsh-research-core REP v1 architecture flow](docs/assets/dsh-research-core-flow-v5-light.svg)
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
+1. Research plugins call `ctx.researchEvidence` methods to register sources, store immutable byte snapshots, anchor verbatim spans, and record deterministic checks.
+2. Each write appends structured entries to the workspace `.research-rep` store and links `AuditEvent` hashes sequentially.
+3. When a workflow seals a `ResearchRecord` (`.rep.json`), `dsh-research-core` computes a canonical manifest digest and optionally bridges findings to `ctx.researchReport`.
+4. `dsh-rep-verify` independently reads the `.rep.json` file, verifies every snapshot hash and quote anchor, and reports `verified` or lists exact integrity mismatches.
 
-## Capabilities
+## Commands, Tools & UI
 
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
+`dsh-research-core` provides a shared runtime service (`ctx.researchEvidence`) and a CLI verifier rather than standalone LLM chat tools:
 
-## Permissions & Security Boundary
+| Surface | Name | Purpose |
+| --- | --- | --- |
+| Service | `ctx.researchEvidence` | Shared REP v1 store, snapshot, anchor, claim, check, audit, and seal API for sibling plugins |
+| Bridge | `ctx.researchReport` | Optional integration bridging sealed REP records into research report generation |
+| CLI | `dsh-rep-verify` | Offline verifier that recomputes manifest seals, snapshot SHA-256 hashes, and verbatim quote anchors |
 
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+## Configuration
+
+The plugin works out of the box with zero required configuration. Optional store paths, sealing behavior, and schema options are documented in [docs/configuration.md](docs/configuration.md).
+
+## Security Boundaries, Permissions & Known Limitations
+
+- **Local-only storage**: Writes exclusively inside the configured `.research-rep` directory in the active workspace; makes no outbound network requests and invokes no external LLM APIs.
+- **Deterministic verification**: `not_found` or missing evidence is explicitly recorded as `skipped` or `unchecked`, never fabricated as a passing or failing verdict.
+- **Integrity vs. truth**: The manifest seal proves that stored snapshots and check results have not been altered since sealing; it does not independently judge external scientific validity beyond the recorded checks.
+
+## Compatibility
+
+DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+
+## Extensions & Advanced Usage
+
+- **Building REP-compatible plugins**: Import REP v1 TypeScript types and schemas from `dsh-research-core` and inject `researchEvidence` as an optional Cordis service so your plugin degrades cleanly when installed standalone.
+- **CI/CD audit gates**: Run `dsh-rep-verify` in continuous integration to verify `.rep.json` artifacts and export SARIF 2.1.0 diagnostics.
+
+## FAQ
+
+**Do I need to install `dsh-research-core` manually if I use `dsh-research-pack`?**
+No. `dsh-research-pack` bundles `dsh-research-core` together with 11 sibling research plugins.
+
+**Can `dsh-rep-verify` run without DeepSeek Harness installed?**
+Yes. `dsh-rep-verify` is a standalone Node.js CLI that reads `.rep.json` records and verifies hashes, seals, and anchors offline.
+
+## Ecosystem & Interoperability
+
+`dsh-research-core` is the foundational layer for the DeepSeek Harness research plugin suite (`dsh-cite-verify`, `dsh-claim-verify`, `dsh-doc-anchor`, `dsh-statcheck`, `dsh-retraction-watch`, `dsh-repro-audit`, `dsh-sr-ledger`, `dsh-meta-analysis`, `dsh-manuscript-check`, `dsh-dataset-card`, `dsh-dmp`, and more). See the complete plugin catalog in [docs/family.md](docs/family.md).
 
 ## Development & License
 
 ```bash
 pnpm install
 pnpm test
+pnpm build
 ```
 
-Released under the Apache-2.0 License.
+Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliated with DeepSeek.

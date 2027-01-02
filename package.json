@@ -34,15 +34,23 @@
     "cordis.patch.yml",
     "CHANGELOG.md",
     "README.md",
-    "README-zh.md",
+    "README-zh-TW.md",
+    "README-en.md",
+    "README-ja.md",
+    "README-ko.md",
+    "README-hi.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-fr.md",
+    "README-de.md",
+    "README-ru.md",
     "LICENSE",
     "SECURITY.md",
     "docs/*.md",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",
-    "icon.svg",
-    "README-en.md"
+    "icon.svg"
   ],
   "sideEffects": false,
   "dsh": {
@@ -90,7 +98,8 @@
     "@perrylink/dsh-core": "^0.1.0"
   },
   "scripts": {
-    "check": "pnpm run typecheck && pnpm test && pnpm run build && node lib/bin.js --version && pnpm run verify:package",
+    "check": "pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm run build && node lib/bin.js --version && pnpm run verify:package",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
     "build": "tsc -p tsconfig.json",
     "clean": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
